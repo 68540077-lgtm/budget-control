@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบทะเบียนคุมเงินและรายละเอียดงานประจำงบประมาณ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--card);
+      padding: 20px 24px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, input, textarea, button {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    select {
+      min-width: 280px;
+      font-weight: 600;
+      background-color: #fff;
+    }
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      border: none;
+      transition: opacity 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-pdf {
+      background: #b91c1c;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+    }
+
+    .btn-edit {
+      background: #f59e0b;
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      margin-right: 4px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      padding: 20px 24px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Project Detail Box */
+    .project-detail-card {
+      border-top: 4px solid var(--primary);
+    }
+
+    .project-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px 20px;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-item .info-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .info-item .info-val {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+      white-space: pre-line;
+    }
+
+    .info-item.full-width {
+      grid-column: 1 / -1;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      padding: 18px 20px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border-left: 5px solid var(--primary);
+    }
+
+    .summary-card.expense { border-left-color: #ea580c; }
+    .summary-card.remain { border-left-color: var(--accent); }
+    .summary-card.total-all { border-left-color: #4f46e5; }
+
+    .summary-card .label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-card .value {
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    /* Bar Chart Section */
+    .chart-legend {
+      display: flex;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .chart-scroll {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .bar-chart-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(95px, 1fr));
+      gap: 12px;
+      align-items: end;
+      min-width: 980px;
+      padding: 18px 12px 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      padding: 8px 6px;
+      border-radius: 8px;
+      transition: background-color 0.15s, transform 0.15s;
+    }
+
+    .chart-col:hover {
+      background-color: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .chart-col.active-cat {
+      background-color: #dbeafe;
+      outline: 2px solid var(--primary);
+    }
+
+    .bars-area {
+      height: 185px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 4px;
+    }
+
+    .bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      width: 24px;
+    }
+
+    .bar-val-top {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      min-height: 3px;
+      transition: height 0.35s ease;
+    }
+
+    .bar.budget { background: #2563eb; }
+    .bar.expense { background: #ea580c; }
+    .bar.remain { background: #0d9488; }
+    .bar.remain.neg { background: #dc2626; }
+
+    .chart-cat-label {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .chart-cat-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 90px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Form Box */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      min-width: unset;
+    }
+
+    /* Table */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1120px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.center {
+      text-align: center;
+    }
+
+    tr.carry-forward {
+      background-color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    tr.total-row {
+      background-color: #eff6ff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .negative {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .positive {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>ระบบทะเบียนคุมเงินและรายละเอียดงานประจำงบประมาณ</h1>
+        <p>งบประมาณตั้งต้นถูกล็อกตามเอกสาร (แก้ไข/หักงบไม่ได้) • บันทึกหักค่าใช้จ่ายพร้อมวันที่เริ่มต้น-สิ้นสุด และพิมพ์รายงาน PDF ได้</p>
+      </div>
+      <div class="controls">
+        <select id="categorySelect" onchange="changeCategory()"></select>
+        <button class="btn-outline" onclick="renameCategory()">✏️ แก้ไขชื่อหมวด</button>
+        <button class="btn-pdf" onclick="printAllPDF()">🖨️ พิมพ์ยอดทั้งหมด (PDF)</button>
+        <button class="btn-success" onclick="exportCSV()">📥 Export CSV</button>
+        <button class="btn-outline" onclick="resetToDefault()">🔄 คืนค่าเริ่มต้นตาม PDF</button>
+      </div>
+    </div>
+
+    <!-- Bar Chart Overview (All 10 Categories) -->
+    <div class="card">
+      <div class="card-title">
+        <span>📊 กราฟแท่งเปรียบเทียบงบประมาณทั้งหมด (คลิกที่แท่งกราฟเพื่อสลับดูหมวดนั้น)</span>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>งบประมาณตั้งต้น</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span>ค่าใช้จ่ายที่ใช้ไป</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#0d9488;"></span>เงินคงเหลือ</span>
+        </div>
+      </div>
+      <div class="chart-scroll">
+        <div class="bar-chart-grid" id="allBudgetChart"></div>
+      </div>
+    </div>
+
+    <!-- Project / Budget Job Details Card -->
+    <div class="card project-detail-card">
+      <div class="card-title">
+        <span>📁 รายละเอียดของงาน / โครงการประจำงบประมาณนี้</span>
+        <button class="btn-outline" id="toggleJobEditBtn" onclick="toggleJobEdit(true)">📝 เพิ่ม / แก้ไขรายละเอียดงาน</button>
+      </div>
+
+      <!-- View Mode -->
+      <div id="jobViewBox" class="project-info-grid">
+        <div class="info-item">
+          <div class="info-label">ชื่องาน / โครงการ</div>
+          <div class="info-val" id="viewJobTitle">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">เลขที่สัญญา / เลขที่บันทึก</div>
+          <div class="info-val" id="viewContractNo">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">พื้นที่ควบคุม / หน่วยงาน / ทะเบียนรถ</div>
+          <div class="info-val" id="viewLocation">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">ผู้รับผิดชอบงาน</div>
+          <div class="info-val" id="viewOwner">-</div>
+        </div>
+        <div class="info-item full-width">
+          <div class="info-label">รายละเอียดขอบเขตงาน / หมายเหตุงบประมาณ</div>
+          <div class="info-val" id="viewJobDesc">-</div>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <form id="jobEditForm" style="display:none;" onsubmit="saveJobDetails(event)">
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 12px;">
+          <div class="form-group">
+            <label>ชื่องาน / โครงการ</label>
+            <input type="text" id="inputJobTitle" placeholder="ระบุชื่องานหรือโครงการ..." />
+          </div>
+          <div class="form-group">
+            <label>เลขที่สัญญา / เลขที่บันทึก</label>
+            <input type="text" id="inputContractNo" placeholder="เช่น สัญญาเลขที่... ลงวันที่..." />
+          </div>
+          <div class="form-group">
+            <label>พื้นที่ควบคุม / หน่วยงาน / ทะเบียนรถ</label>
+            <input type="text" id="inputLocation" placeholder="เช่น หมวดทางหลวง..., ทะเบียนรถ..." />
+          </div>
+          <div class="form-group">
+            <label>ผู้รับผิดชอบงาน</label>
+            <input type="text" id="inputOwner" placeholder="ชื่อผู้รับผิดชอบ" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>รายละเอียดขอบเขตงาน / หมายเหตุงบประมาณ</label>
+          <textarea id="inputJobDesc" placeholder="พิมพ์รายละเอียดเพิ่มเติมของงานในงบประมาณก้อนนี้ เช่น รายการซ่อมบำรุง เงื่อนไขการเบิกจ่าย ฯลฯ"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; justify-content: flex-end;">
+          <button type="button" class="btn-outline" onclick="toggleJobEdit(false)">ยกเลิก</button>
+          <button type="submit" class="btn-primary">💾 บันทึกรายละเอียดงาน</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">งบประมาณตั้งต้น / ยกยอด (🔒 ล็อกยอด)</div>
+        <div class="value" id="sumBudget">฿0.00</div>
+      </div>
+      <div class="summary-card expense">
+        <div class="label">รวมค่าใช้จ่ายที่ใช้ไป (หมวดนี้)</div>
+        <div class="value" id="sumExpense">฿0.00</div>
+      </div>
+      <div class="summary-card remain">
+        <div class="label">เงินงบประมาณคงเหลือ (หมวดนี้)</div>
+        <div class="value" id="sumRemain">฿0.00</div>
+      </div>
+      <div class="summary-card total-all">
+        <div class="label">เงินคงเหลือรวมทั้ง 10 หมวด</div>
+        <div class="value" id="sumAllRemain">฿0.00</div>
+      </div>
+    </div>
+
+    <!-- Input Form (Expense / Deduction Only) -->
+    <div class="card">
+      <div class="card-title">
+        <span id="formHeaderTitle">➕ เพิ่มรายการหักเงิน / ค่าใช้จ่าย</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="lock-badge">🔒 งบประมาณตั้งต้นถูกล็อก (หักจ่ายได้อย่างเดียว)</span>
+          <span class="badge" id="currentCatBadge">หมวดที่ 1</span>
+        </div>
+      </div>
+      <form id="txForm" onsubmit="saveTransaction(event)">
+        <input type="hidden" id="editId" value="" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>รายละเอียดค่าใช้จ่าย *</label>
+            <input type="text" id="detail" placeholder="เช่น จ้างซ่อม, ซื้อวัสดุ..." required />
+          </div>
+          <div class="form-group">
+            <label>ร้านค้า / กิจการ</label>
+            <input type="text" id="vendor" placeholder="ชื่อร้านค้า" />
+          </div>
+          <div class="form-group">
+            <label>จำนวนเงินที่หักจ่าย (บาท) *</label>
+            <input type="number" step="0.01" min="0.01" id="expenseAmount" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label>วันที่เริ่มต้น</label>
+            <input type="date" id="startDate" />
+          </div>
+          <div class="form-group">
+            <label>วันที่สิ้นสุด</label>
+            <input type="date" id="endDate" />
+          </div>
+          <div class="form-group">
+            <label>ชำระโดย (ชื่อผู้เบิก/จ่าย)</label>
+            <input type="text" id="paidBy" placeholder="ระบุชื่อ" />
+          </div>
+          <div class="form-group">
+            <label>โน้ต</label>
+            <input type="text" id="note" placeholder="หมายเหตุเพิ่มเติม" />
+          </div>
+          <div class="form-group" style="display:flex; gap:6px;">
+            <button type="submit" class="btn-primary" style="width:100%;" id="submitBtn">บันทึกหักเงิน</button>
+            <button type="button" class="btn-outline" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">ยกเลิก</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Ledger Table -->
+    <div class="card">
+      <div class="card-title">
+        <span>📋 ตารางทะเบียนคุมเงิน</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50px;">ลำดับ</th>
+              <th>รายละเอียดค่าใช้จ่าย</th>
+              <th>ร้านค้ากิจการ</th>
+              <th class="num">งบประมาณ (ล็อก)</th>
+              <th class="num">ค่าใช้จ่าย</th>
+              <th class="num">เงินเหลือ</th>
+              <th style="width:110px;">วันที่เริ่มต้น</th>
+              <th style="width:110px;">วันที่สิ้นสุด</th>
+              <th>ชำระโดย</th>
+              <th>โน้ต</th>
+              <th style="width:115px;">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+          <tfoot id="ledgerFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'budget_control_ledger_v3';
+
+    const emptyJobDetails = () => ({
+      jobTitle: '',
+      contractNo: '',
+      location: '',
+      owner: '',
+      jobDesc: ''
+    });
+
+    const DEFAULT_DATA = [
+      {
+        id: 'cat-1',
+        name: 'หมวดที่ 1 (งบ 123,900 - จ้างซ่อมเครื่องมือ)',
+        jobDetails: { ...emptyJobDetails(), jobTitle: 'งบจ้างซ่อมเครื่องมือและอุปกรณ์', jobDesc: 'ยอดยกมา 123,900.00 บาท' },
+        items: [
+          { id: '1-1', detail: 'ยกยอด', vendor: '', budget: 123900.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true },
+          { id: '1-2', detail: 'จ้างซ่อมเครื่องมือไดชาจ', vendor: 'ร้านทวีผล', budget: 0, expense: 8360.00, startDate: '', endDate: '', paidBy: '', note: '' }
+        ]
+      },
+      {
+        id: 'cat-2',
+        name: 'หมวดที่ 2 (งบ 10,000 - ซื้อวัสดุสำนักงาน)',
+        jobDetails: { ...emptyJobDetails(), jobTitle: 'งบจัดซื้อวัสดุสำนักงาน', jobDesc: 'ยอดยกมา 10,000.00 บาท' },
+        items: [
+          { id: '2-1', detail: 'ยกยอด', vendor: '', budget: 10000.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true },
+          { id: '2-2', detail: 'ซื้อวัสดุสำนักงาน', vendor: 'ตันติเจริญโภคทรัพย์', budget: 0, expense: 3875.00, startDate: '', endDate: '', paidBy: '', note: '' }
+        ]
+      },
+      {
+        id: 'cat-3',
+        name: 'หมวดที่ 3 (งบ 10,000)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '3-1', detail: 'ยกยอด', vendor: '', budget: 10000.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
+        ]
+      },
+      {
+        id: 'cat-4',
+        name: 'หมวดที่ 4 (งบ 36,800)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '4-1', detail: 'ยกยอด', vendor: '', budget: 36800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
+        ]
+      },
+      {
+        id: 'cat-5',
+        name: 'หมวดที่ 5 (งบ 80,900)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '5-1', detail: 'ยกยอด', vendor: '', budget: 80900.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true },
+          { id: '5-2', detail: 'รายการค่าใช้จ่ายตามเอกสารเดิม', vendor: '', budget: 0, expense: 2750.00, startDate: '', endDate: '', paidBy: '', note: '' }
+        ]
+      },
+      {
+        id: 'cat-6',
+        name: 'หมวดที่ 6 (งบ 8,700)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '6-1', detail: 'ยกยอด', vendor: '', budget: 8700.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
+        ]
+      },
+      {
+        id: 'cat-7',
+        name: 'หมวดที่ 7 (งบ 14,800 - ชุดที่ 1)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '7-1', detail: 'ยกยอด', vendor: '', budget: 14800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
+        ]
+      },
+      {
+        id: 'cat-8',
+        name: 'หมวดที่ 8 (งบ 17,100)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '8-1', detail: 'ยกยอด', vendor: '', budget: 17100.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
+        ]
+      },
+      {
+        id: 'cat-9',
+        name: 'หมวดที่ 9 (งบ 14,800 - ชุดที่ 2)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '9-1', detail: 'ยกยอด', vendor: '', budget: 14800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
+        ]
+      },
+      {
+        id: 'cat-10',
+        name: 'หมวดที่ 10 (งบ 73,500 - ร้านคอกพิค)',
+        jobDetails: emptyJobDetails(),
+        items: [
+          { id: '10-1', detail: 'ยกยอด', vendor: '', budget: 73500.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true },
+          { id: '10-2', detail: 'รายละเอียดค่าใช้จ่าย', vendor: 'ร้านคอกพิค', budget: 0, expense: 14340.00, startDate: '', endDate: '', paidBy: '', note: '' }
+        ]
+      }
+    ];
+
+    let ledgerData = [];
+    let currentCatIndex = 0;
+
+    function loadData() {
+      const savedV3 = localStorage.getItem(STORAGE_KEY);
+      const savedV2 = localStorage.getItem('budget_control_ledger_v2');
+      if (savedV3) {
+        ledgerData = JSON.parse(savedV3);
+      } else if (savedV2) {
+        const oldData = JSON.parse(savedV2);
+        ledgerData = oldData.map(cat => {
+          const newItems = [];
+          cat.items.forEach(item => {
+            if (item.budget > 0 && item.expense > 0) {
+              newItems.push({
+                id: `${item.id}-b`,
+                detail: item.detail,
+                vendor: '',
+                budget: item.budget,
+                expense: 0,
+                startDate: item.startDate || item.date || '',
+                endDate: item.endDate || '',
+                paidBy: '',
+                note: '',
+                isLockedBudget: true
+              });
+              newItems.push({
+                id: `${item.id}-e`,
+                detail: 'รายการค่าใช้จ่ายเดิม',
+                vendor: item.vendor || '',
+                budget: 0,
+                expense: item.expense,
+                startDate: item.startDate || item.date || '',
+                endDate: item.endDate || '',
+                paidBy: item.paidBy || '',
+                note: item.note || ''
+              });
+            } else {
+              newItems.push({
+                ...item,
+                startDate: item.startDate || item.date || '',
+                endDate: item.endDate || '',
+                isLockedBudget: item.budget > 0 || item.detail === 'ยกยอด'
+              });
+            }
+          });
+          return {
+            ...cat,
+            jobDetails: cat.jobDetails || emptyJobDetails(),
+            items: newItems
+          };
+        });
+        saveData();
+      } else {
+        ledgerData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveData();
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ledgerData));
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('th-TH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatCompactMoney(num) {
+      const n = Number(num || 0);
+      if (Math.abs(n) >= 1000) {
+        return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+      }
+      return n.toFixed(0);
+    }
+
+    function formatDateTH(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${Number(parts[2])}/${Number(parts[1])}/${parts[0]}`;
+    }
+
+    function renderCategorySelect() {
+      const select = document.getElementById('categorySelect');
+      select.innerHTML = '';
+      ledgerData.forEach((cat, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = cat.name;
+        if (idx === currentCatIndex) opt.selected = true;
+        select.appendChild(opt);
+      });
+      document.getElementById('currentCatBadge').textContent = ledgerData[currentCatIndex].name;
+    }
+
+    function selectCategoryByIndex(idx) {
+      currentCatIndex = idx;
+      toggleJobEdit(false);
+      cancelEdit();
+      renderAll();
+    }
+
+    function changeCategory() {
+      selectCategoryByIndex(Number(document.getElementById('categorySelect').value));
+    }
+
+    function renameCategory() {
+      const currentName = ledgerData[currentCatIndex].name;
+      const newName = prompt('ระบุชื่อหมวดงบประมาณใหม่ (เช่น ค่าจ้างซ่อม, วัสดุสำนักงาน, ค่ายาง ฯลฯ):', currentName);
+      if (newName && newName.trim() !== '') {
+        ledgerData[currentCatIndex].name = newName.trim();
+        saveData();
+        renderAll();
+      }
+    }
+
+    // --- Render Bar Chart for All 10 Categories ---
+    function renderBarChart() {
+      const chartContainer = document.getElementById('allBudgetChart');
+      chartContainer.innerHTML = '';
+
+      const stats = ledgerData.map((cat, idx) => {
+        let budget = 0;
+        let expense = 0;
+        cat.items.forEach(i => {
+          budget += Number(i.budget || 0);
+          expense += Number(i.expense || 0);
+        });
+        const remain = budget - expense;
+        return { idx, name: cat.name, budget, expense, remain };
+      });
+
+      const maxVal = Math.max(
+        1,
+        ...stats.map(s => Math.max(s.budget, s.expense, Math.abs(s.remain)))
+      );
+
+      stats.forEach(s => {
+        const bHeight = Math.max(3, Math.round((s.budget / maxVal) * 155));
+        const eHeight = Math.max(3, Math.round((s.expense / maxVal) * 155));
+        const rHeight = Math.max(3, Math.round((Math.abs(s.remain) / maxVal) * 155));
+
+        const col = document.createElement('div');
+        col.className = 'chart-col' + (s.idx === currentCatIndex ? ' active-cat' : '');
+        col.title = `${s.name}\nงบประมาณ: ฿${formatMoney(s.budget)}\nใช้ไป: ฿${formatMoney(s.expense)}\nคงเหลือ: ฿${formatMoney(s.remain)}`;
+        col.onclick = () => selectCategoryByIndex(s.idx);
+
+        const shortTitle = s.name.split('(')[0].trim();
+        const subTitle = s.name.includes('(') ? s.name.split('(')[1].replace(')', '') : '';
+
+        col.innerHTML = `
+          <div class="bars-area">
+            <div class="bar-wrap">
+              <div class="bar-val-top">${formatCompactMoney(s.budget)}</div>
+              <div class="bar budget" style="height:${bHeight}px;"></div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-val-top">${formatCompactMoney(s.expense)}</div>
+              <div class="bar expense" style="height:${eHeight}px;"></div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-val-top">${formatCompactMoney(s.remain)}</div>
+              <div class="bar remain ${s.remain < 0 ? 'neg' : ''}" style="height:${rHeight}px;"></div>
+            </div>
+          </div>
+          <div class="chart-cat-label">${escapeHTML(shortTitle)}</div>
+          <div class="chart-cat-sub">${escapeHTML(subTitle)}</div>
+        `;
+        chartContainer.appendChild(col);
+      });
+    }
+
+    // --- Job / Project Details Functions ---
+    function renderJobDetails() {
+      const cat = ledgerData[currentCatIndex];
+      if (!cat.jobDetails) cat.jobDetails = emptyJobDetails();
+      const jd = cat.jobDetails;
+
+      document.getElementById('viewJobTitle').textContent = jd.jobTitle || '-';
+      document.getElementById('viewContractNo').textContent = jd.contractNo || '-';
+      document.getElementById('viewLocation').textContent = jd.location || '-';
+      document.getElementById('viewOwner').textContent = jd.owner || '-';
+      document.getElementById('viewJobDesc').textContent = jd.jobDesc || '-';
+    }
+
+    function toggleJobEdit(isEditing) {
+      const viewBox = document.getElementById('jobViewBox');
+      const editForm = document.getElementById('jobEditForm');
+      const toggleBtn = document.getElementById('toggleJobEditBtn');
+
+      if (isEditing) {
+        const jd = ledgerData[currentCatIndex].jobDetails || emptyJobDetails();
+        document.getElementById('inputJobTitle').value = jd.jobTitle || '';
+        document.getElementById('inputContractNo').value = jd.contractNo || '';
+        document.getElementById('inputLocation').value = jd.location || '';
+        document.getElementById('inputOwner').value = jd.owner || '';
+        document.getElementById('inputJobDesc').value = jd.jobDesc || '';
+
+        viewBox.style.display = 'none';
+        editForm.style.display = 'block';
+        toggleBtn.style.display = 'none';
+      } else {
+        viewBox.style.display = 'grid';
+        editForm.style.display = 'none';
+        toggleBtn.style.display = 'inline-block';
+      }
+    }
+
+    function saveJobDetails(e) {
+      e.preventDefault();
+      ledgerData[currentCatIndex].jobDetails = {
+        jobTitle: document.getElementById('inputJobTitle').value.trim(),
+        contractNo: document.getElementById('inputContractNo').value.trim(),
+        location: document.getElementById('inputLocation').value.trim(),
+        owner: document.getElementById('inputOwner').value.trim(),
+        jobDesc: document.getElementById('inputJobDesc').value.trim()
+      };
+      saveData();
+      toggleJobEdit(false);
+      renderJobDetails();
+    }
+
+    // --- Transaction Functions (Expense Deduction Only) ---
+    function saveTransaction(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const detail = document.getElementById('detail').value.trim();
+      const vendor = document.getElementById('vendor').value.trim();
+      const expense = parseFloat(document.getElementById('expenseAmount').value || 0);
+      const startDate = document.getElementById('startDate').value;
+      const endDate = document.getElementById('endDate').value;
+      const paidBy = document.getElementById('paidBy').value.trim();
+      const note = document.getElementById('note').value.trim();
+
+      if (expense <= 0) {
+        alert('กรุณาระบุจำนวนเงินที่หักจ่ายให้มากกว่า 0');
+        return;
+      }
+
+      if (startDate && endDate && endDate < startDate) {
+        alert('วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น');
+        return;
+      }
+
+      const items = ledgerData[currentCatIndex].items;
+
+      if (editId) {
+        const idx = items.findIndex(item => item.id === editId);
+        if (idx !== -1) {
+          if (items[idx].isLockedBudget || items[idx].budget > 0) {
+            alert('ไม่สามารถแก้ไขรายการงบประมาณตั้งต้นได้');
+            return;
+          }
+          items[idx] = {
+            ...items[idx],
+            detail,
+            vendor,
+            budget: 0,
+            expense,
+            startDate,
+            endDate,
+            paidBy,
+            note
+          };
+        }
+      } else {
+        items.push({
+          id: 'tx-' + Date.now(),
+          detail,
+          vendor,
+          budget: 0,
+          expense,
+          startDate,
+          endDate,
+          paidBy,
+          note,
+          isLockedBudget: false
+        });
+      }
+
+      saveData();
+      cancelEdit();
+      renderAll();
+    }
+
+    function editItem(id) {
+      const item = ledgerData[currentCatIndex].items.find(i => i.id === id);
+      if (!item) return;
+
+      if (item.isLockedBudget || item.budget > 0) {
+        alert('รายการงบประมาณตั้งต้นถูกล็อกไว้ ไม่สามารถแก้ไขได้');
+        return;
+      }
+
+      document.getElementById('editId').value = item.id;
+      document.getElementById('detail').value = item.detail;
+      document.getElementById('vendor').value = item.vendor;
+      document.getElementById('expenseAmount').value = item.expense || '';
+      document.getElementById('startDate').value = item.startDate || '';
+      document.getElementById('endDate').value = item.endDate || '';
+      document.getElementById('paidBy').value = item.paidBy || '';
+      document.getElementById('note').value = item.note || '';
+
+      document.getElementById('formHeaderTitle').textContent = '✏️ แก้ไขรายการหักเงิน / ค่าใช้จ่าย';
+      document.getElementById('submitBtn').textContent = 'บันทึกการแก้ไข';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      document.getElementById('txForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelEdit() {
+      document.getElementById('txForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('formHeaderTitle').textContent = '➕ เพิ่มรายการหักเงิน / ค่าใช้จ่าย';
+      document.getElementById('submitBtn').textContent = 'บันทึกหักเงิน';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function deleteItem(id) {
+      const item = ledgerData[currentCatIndex].items.find(i => i.id === id);
+      if (!item) return;
+
+      if (item.isLockedBudget || item.budget > 0) {
+        alert('รายการงบประมาณตั้งต้นถูกล็อกไว้ ไม่สามารถลบหรือหักออกได้');
+        return;
+      }
+
+      if (!confirm('ต้องการลบรายการหักเงินนี้ใช่หรือไม่?')) return;
+      ledgerData[currentCatIndex].items = ledgerData[currentCatIndex].items.filter(i => i.id !== id);
+      saveData();
+      renderAll();
+    }
+
+    function resetToDefault() {
+      if (!confirm('ต้องการล้างข้อมูลที่แก้ไขทั้งหมด และคืนค่ากลับไปตามไฟล์ ทะเบียนคุมเงิน.pdf ใช่หรือไม่?')) return;
+      ledgerData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData();
+      toggleJobEdit(false);
+      cancelEdit();
+      renderAll();
+    }
+
+    function renderTableAndSummary() {
+      const cat = ledgerData[currentCatIndex];
+      const tbody = document.getElementById('ledgerBody');
+      const tfoot = document.getElementById('ledgerFoot');
+      tbody.innerHTML = '';
+
+      let runningBalance = 0;
+      let totalBudget = 0;
+      let totalExpense = 0;
+
+      cat.items.forEach((item, index) => {
+        totalBudget += Number(item.budget || 0);
+        totalExpense += Number(item.expense || 0);
+        runningBalance = runningBalance + Number(item.budget || 0) - Number(item.expense || 0);
+
+        const isLocked = Boolean(item.isLockedBudget || item.budget > 0);
+        const tr = document.createElement('tr');
+        if (isLocked) tr.classList.add('carry-forward');
+
+        const balClass = runningBalance < 0 ? 'negative' : 'positive';
+
+        const actionCell = isLocked
+          ? `<span class="lock-badge">🔒 ล็อกงบ</span>`
+          : `<button class="btn-edit" onclick="editItem('${item.id}')">แก้</button>
+             <button class="btn-danger" onclick="deleteItem('${item.id}')">ลบ</button>`;
+
+        tr.innerHTML = `
+          <td class="center">${index + 1}</td>
+          <td>${escapeHTML(item.detail)}</td>
+          <td>${escapeHTML(item.vendor || '-')}</td>
+          <td class="num">${item.budget > 0 ? '฿' + formatMoney(item.budget) : '-'}</td>
+          <td class="num">${item.expense > 0 ? '฿' + formatMoney(item.expense) : '-'}</td>
+          <td class="num ${balClass}">฿${formatMoney(runningBalance)}</td>
+          <td class="center">${formatDateTH(item.startDate)}</td>
+          <td class="center">${formatDateTH(item.endDate)}</td>
+          <td>${escapeHTML(item.paidBy || '-')}</td>
+          <td>${escapeHTML(item.note || '-')}</td>
+          <td class="center">${actionCell}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const finalBalClass = runningBalance < 0 ? 'negative' : 'positive';
+      tfoot.innerHTML = `
+        <tr class="total-row">
+          <td colspan="3" style="text-align:right;">รวมยอดสุทธิ (${escapeHTML(cat.name)})</td>
+          <td class="num">฿${formatMoney(totalBudget)}</td>
+          <td class="num">฿${formatMoney(totalExpense)}</td>
+          <td class="num ${finalBalClass}">฿${formatMoney(runningBalance)}</td>
+          <td colspan="5"></td>
+        </tr>
+      `;
+
+      // Update Summary Cards
+      document.getElementById('sumBudget').textContent = '฿' + formatMoney(totalBudget);
+      document.getElementById('sumExpense').textContent = '฿' + formatMoney(totalExpense);
+      const remainEl = document.getElementById('sumRemain');
+      remainEl.textContent = '฿' + formatMoney(runningBalance);
+      remainEl.className = 'value ' + (runningBalance < 0 ? 'negative' : '');
+
+      // Calculate total remaining across all 10 categories
+      let allRemain = 0;
+      ledgerData.forEach(c => {
+        c.items.forEach(i => {
+          allRemain += Number(i.budget || 0) - Number(i.expense || 0);
+        });
+      });
+      document.getElementById('sumAllRemain').textContent = '฿' + formatMoney(allRemain);
+    }
+
+    // --- Print All Categories to PDF ---
+    function printAllPDF() {
+      const printWin = window.open('', '_blank', 'width=1150,height=850');
+      if (!printWin) {
+        alert('เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป กรุณาอนุญาตป๊อปอัปเพื่อพิมพ์ PDF');
+        return;
+      }
+
+      const now = new Date();
+      const printDateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear() + 543} เวลา ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
+
+      let grandBudget = 0;
+      let grandExpense = 0;
+      let grandRemain = 0;
+
+      // 1. สร้างแถวตารางสรุปภาพรวมทั้ง 10 หมวด
+      const summaryRowsHTML = ledgerData.map((cat, idx) => {
+        let catBudget = 0;
+        let catExpense = 0;
+        cat.items.forEach(i => {
+          catBudget += Number(i.budget || 0);
+          catExpense += Number(i.expense || 0);
+        });
+        const catRemain = catBudget - catExpense;
+        grandBudget += catBudget;
+        grandExpense += catExpense;
+        grandRemain += catRemain;
+
+        const jd = cat.jobDetails || emptyJobDetails();
+        return `
+          <tr>
+            <td class="center">${idx + 1}</td>
+            <td><strong>${escapeHTML(cat.name)}</strong></td>
+            <td>${escapeHTML(jd.jobTitle || '-')}</td>
+            <td>${escapeHTML(jd.owner || '-')}</td>
+            <td class="num">${formatMoney(catBudget)}</td>
+            <td class="num">${formatMoney(catExpense)}</td>
+            <td class="num ${catRemain < 0 ? 'neg' : ''}">${formatMoney(catRemain)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // 2. สร้างรายละเอียดตารางรายหมวดครบทั้ง 10 หมวด
+      const categorySectionsHTML = ledgerData.map((cat, idx) => {
+        const jd = cat.jobDetails || emptyJobDetails();
+        let bal = 0;
+        let cBudget = 0;
+        let cExpense = 0;
+
+        const rowsHTML = cat.items.map((item, iIdx) => {
+          const b = Number(item.budget || 0);
+          const e = Number(item.expense || 0);
+          cBudget += b;
+          cExpense += e;
+          bal = bal + b - e;
+
+          return `
+            <tr class="${item.isLockedBudget || b > 0 ? 'bg-gray' : ''}">
+              <td class="center">${iIdx + 1}</td>
+              <td>${escapeHTML(item.detail)}</td>
+              <td>${escapeHTML(item.vendor || '-')}</td>
+              <td class="num">${b > 0 ? formatMoney(b) : '-'}</td>
+              <td class="num">${e > 0 ? formatMoney(e) : '-'}</td>
+              <td class="num ${bal < 0 ? 'neg' : ''}">${formatMoney(bal)}</td>
+              <td class="center">${formatDateTH(item.startDate)}</td>
+              <td class="center">${formatDateTH(item.endDate)}</td>
+              <td>${escapeHTML(item.paidBy || '-')}</td>
+              <td>${escapeHTML(item.note || '-')}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="cat-section">
+            <div class="cat-header">${idx + 1}. ${escapeHTML(cat.name)}</div>
+            <table class="meta-table">
+              <tr>
+                <td style="width:50%;"><strong>ชื่องาน/โครงการ:</strong> ${escapeHTML(jd.jobTitle || '-')}</td>
+                <td style="width:50%;"><strong>เลขที่สัญญา/บันทึก:</strong> ${escapeHTML(jd.contractNo || '-')}</td>
+              </tr>
+              <tr>
+                <td><strong>พื้นที่ควบคุม/หน่วยงาน/ทะเบียนรถ:</strong> ${escapeHTML(jd.location || '-')}</td>
+                <td><strong>ผู้รับผิดชอบงาน:</strong> ${escapeHTML(jd.owner || '-')}</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>รายละเอียดขอบเขตงาน/หมายเหตุ:</strong> ${escapeHTML(jd.jobDesc || '-')}</td>
+              </tr>
+            </table>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">ลำดับ</th>
+                  <th>รายละเอียดค่าใช้จ่าย</th>
+                  <th>ร้านค้ากิจการ</th>
+                  <th class="num" style="width:92px;">งบประมาณ</th>
+                  <th class="num" style="width:92px;">ค่าใช้จ่าย</th>
+                  <th class="num" style="width:95px;">เงินเหลือ</th>
+                  <th style="width:78px;">วันที่เริ่มต้น</th>
+                  <th style="width:78px;">วันที่สิ้นสุด</th>
+                  <th style="width:85px;">ชำระโดย</th>
+                  <th>โน้ต</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHTML}</tbody>
+              <tfoot>
+                <tr class="sum-row">
+                  <td colspan="3" style="text-align:right;">รวมยอดสุทธิ (${escapeHTML(cat.name)})</td>
+                  <td class="num">${formatMoney(cBudget)}</td>
+                  <td class="num">${formatMoney(cExpense)}</td>
+                  <td class="num ${bal < 0 ? 'neg' : ''}">${formatMoney(bal)}</td>
+                  <td colspan="4"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+      }).join('');
+
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html lang="th">
+        <head>
+          <meta charset="UTF-8">
+          <title>รายงานสรุปยอดทะเบียนคุมเงินทั้งหมด (10 หมวด)</title>
+          <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+          <style>
+            @page {
+              size: A4 landscape;
+              margin: 10mm;
+            }
+            * {
+              box-sizing: border-box;
+              font-family: 'Sarabun', sans-serif;
+            }
+            body {
+              margin: 0;
+              padding: 12px;
+              color: #0f172a;
+              font-size: 12px;
+            }
+            .no-print-bar {
+              background: #eff6ff;
+              border: 1px solid #bfdbfe;
+              padding: 10px 14px;
+              border-radius: 8px;
+              margin-bottom: 14px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            }
+            .no-print-bar button {
+              background: #1e40af;
+              color: #fff;
+              border: none;
+              padding: 7px 14px;
+              border-radius: 6px;
+              font-weight: 700;
+              cursor: pointer;
+              font-size: 13px;
+            }
+            @media print {
+              .no-print-bar { display: none !important; }
+              body { padding: 0; }
+            }
+            .report-title {
+              text-align: center;
+              margin-bottom: 12px;
+            }
+            .report-title h1 {
+              margin: 0;
+              font-size: 18px;
+              color: #1e3a8a;
+            }
+            .report-title p {
+              margin: 3px 0 0;
+              font-size: 12px;
+              color: #475569;
+            }
+            .kpi-row {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 10px;
+              margin-bottom: 14px;
+            }
+            .kpi-box {
+              border: 1px solid #94a3b8;
+              border-radius: 6px;
+              padding: 8px 12px;
+              background: #f8fafc;
+            }
+            .kpi-box .k-label { font-size: 11px; color: #475569; font-weight: 600; }
+            .kpi-box .k-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-bottom: 12px;
+            }
+            th, td {
+              border: 1px solid #64748b;
+              padding: 5px 7px;
+              font-size: 11.5px;
+            }
+            th {
+              background-color: #e2e8f0;
+              font-weight: 700;
+              text-align: center;
+            }
+            td.num, th.num {
+              text-align: right;
+              font-variant-numeric: tabular-nums;
+            }
+            td.center { text-align: center; }
+            .bg-gray { background-color: #f1f5f9; font-weight: 600; }
+            .sum-row { background-color: #dbeafe; font-weight: 700; }
+            .neg { color: #dc2626; font-weight: 700; }
+            .section-heading {
+              font-size: 14px;
+              font-weight: 700;
+              color: #1e3a8a;
+              margin: 14px 0 6px;
+              border-bottom: 2px solid #1e3a8a;
+              padding-bottom: 3px;
+            }
+            .cat-section {
+              margin-top: 14px;
+              page-break-inside: avoid;
+            }
+            .cat-header {
+              background: #1e3a8a;
+              color: #fff;
+              padding: 5px 10px;
+              font-weight: 700;
+              font-size: 12.5px;
+              border-radius: 4px 4px 0 0;
+            }
+            .meta-table {
+              margin-bottom: 0;
+            }
+            .meta-table td {
+              background: #f8fafc;
+              border-top: none;
+              font-size: 11px;
+            }
+            .data-table th {
+              border-top: none;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="no-print-bar">
+            <span>💡 เลือกปลายทางเป็น <strong>"บันทึกเป็น PDF (Save as PDF)"</strong> และตั้งค่าแนวนอน (Landscape) เพื่อความสวยงาม</span>
+            <button onclick="window.print()">🖨️ สั่งพิมพ์ / บันทึกเป็น PDF</button>
+          </div>
+
+          <div class="report-title">
+            <h1>รายงานสรุปยอดทะเบียนคุมเงินและรายละเอียดงานประจำงบประมาณ (ครบทั้ง 10 หมวด)</h1>
+            <p>พิมพ์เมื่อวันที่ ${escapeHTML(printDateStr)}</p>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <div class="k-label">งบประมาณตั้งต้นรวมทั้งหมด (10 หมวด)</div>
+              <div class="k-val" style="color:#1e40af;">฿${formatMoney(grandBudget)}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="k-label">ค่าใช้จ่ายที่ใช้ไปรวมทั้งหมด (10 หมวด)</div>
+              <div class="k-val" style="color:#c2410c;">฿${formatMoney(grandExpense)}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="k-label">เงินงบประมาณคงเหลือสุทธิรวม (10 หมวด)</div>
+              <div class="k-val ${grandRemain < 0 ? 'neg' : ''}" style="color:${grandRemain < 0 ? '#dc2626' : '#0f766e'};">฿${formatMoney(grandRemain)}</div>
+            </div>
+          </div>
+
+          <div class="section-heading">ส่วนที่ 1: ตารางสรุปยอดงบประมาณภาพรวมทั้ง 10 หมวด</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">หมวด</th>
+                <th>ชื่อหมวดงบประมาณ</th>
+                <th>ชื่องาน / โครงการ</th>
+                <th style="width:120px;">ผู้รับผิดชอบ</th>
+                <th class="num" style="width:115px;">งบประมาณ (บาท)</th>
+                <th class="num" style="width:115px;">ใช้ไป (บาท)</th>
+                <th class="num" style="width:115px;">คงเหลือ (บาท)</th>
+              </tr>
+            </thead>
+            <tbody>${summaryRowsHTML}</tbody>
+            <tfoot>
+              <tr class="sum-row">
+                <td colspan="4" style="text-align:right;">รวมยอดสุทธิทั้งหมด 10 หมวด</td>
+                <td class="num">${formatMoney(grandBudget)}</td>
+                <td class="num">${formatMoney(grandExpense)}</td>
+                <td class="num ${grandRemain < 0 ? 'neg' : ''}">${formatMoney(grandRemain)}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="section-heading" style="page-break-before: always;">ส่วนที่ 2: รายละเอียดรายการเบิกจ่ายแยกตามหมวดงบประมาณ</div>
+          ${categorySectionsHTML}
+
+          <script>
+            window.onload = function() {
+              setTimeout(function() { window.print(); }, 400);
+            };
+          <\/script>
+        </body>
+        </html>
+      `;
+
+      printWin.document.open();
+      printWin.document.write(htmlContent);
+      printWin.document.close();
+    }
+
+    function exportCSV() {
+      const cat = ledgerData[currentCatIndex];
+      const jd = cat.jobDetails || emptyJobDetails();
+      const esc = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+
+      let csv = '\uFEFF';
+      csv += `หมวดงบประมาณ,${esc(cat.name)}\n`;
+      csv += `ชื่องาน/โครงการ,${esc(jd.jobTitle)},เลขที่สัญญา/บันทึก,${esc(jd.contractNo)}\n`;
+      csv += `พื้นที่ควบคุม/หน่วยงาน,${esc(jd.location)},ผู้รับผิดชอบ,${esc(jd.owner)}\n`;
+      csv += `รายละเอียดขอบเขตงาน,${esc(jd.jobDesc)}\n\n`;
+      csv += 'ลำดับ,รายละเอียดค่าใช้จ่าย,ร้านค้ากิจการ,งบประมาณ,ค่าใช้จ่าย,เงินเหลือ,วันที่เริ่มต้น,วันที่สิ้นสุด,ชำระโดย,โน้ต\n';
+
+      let balance = 0;
+      cat.items.forEach((item, idx) => {
+        balance = balance + Number(item.budget || 0) - Number(item.expense || 0);
+        const row = [
+          idx + 1,
+          esc(item.detail),
+          esc(item.vendor),
+          item.budget || 0,
+          item.expense || 0,
+          balance,
+          esc(formatDateTH(item.startDate)),
+          esc(formatDateTH(item.endDate)),
+          esc(item.paidBy),
+          esc(item.note)
+        ];
+        csv += row.join(',') + '\n';
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `ทะเบียนคุมเงิน_${cat.name}.csv`;
+      link.click();
+    }
+
+    function renderAll() {
+      renderCategorySelect();
+      renderBarChart();
+      renderJobDetails();
+      renderTableAndSummary();
+    }
+
+    loadData();
+    renderAll();
+  </script>
+</body>
+</html>
