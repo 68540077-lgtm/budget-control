@@ -18,446 +18,181 @@
       --muted: #64748b;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Sarabun', sans-serif;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      background-color: var(--bg);
-      color: var(--text);
-    }
-
-    .container {
-      max-width: 1360px;
-      margin: 0 auto;
-    }
+    * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+    body { margin: 0; padding: 20px; background-color: var(--bg); color: var(--text); }
+    .container { max-width: 1360px; margin: 0 auto; }
 
     .header {
-      background: var(--card);
-      padding: 20px 24px;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      background: var(--card); padding: 20px 24px; border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
     }
 
     .header h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      color: var(--primary);
+      margin: 0; font-size: 1.45rem; color: var(--primary);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
     }
 
-    .header p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+    .year-pill {
+      display: inline-block; background: #dbeafe; color: #1e3a8a;
+      font-size: 1.05rem; padding: 3px 12px; border-radius: 999px; border: 1px solid #93c5fd;
     }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .header p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     select, input, textarea, button {
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.95rem;
+      padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.92rem;
     }
 
-    select {
-      min-width: 280px;
-      font-weight: 600;
-      background-color: #fff;
-    }
+    select { font-weight: 600; background-color: #fff; }
+    #fiscalYearSelect { min-width: 195px; background-color: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+    #categorySelect { min-width: 260px; }
+    textarea { width: 100%; resize: vertical; min-height: 75px; }
 
-    textarea {
-      width: 100%;
-      resize: vertical;
-      min-height: 75px;
-    }
+    button { cursor: pointer; font-weight: 600; border: none; transition: opacity 0.2s; }
+    button:hover { opacity: 0.9; }
 
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      border: none;
-      transition: opacity 0.2s;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--accent); color: #fff; }
+    .btn-excel { background: #15803d; color: #fff; }
+    .btn-pdf { background: #b91c1c; color: #fff; }
+    .btn-pdf-single { background: #e11d48; color: #fff; }
+    .btn-purple { background: #6d28d9; color: #fff; }
+    .btn-admin-lock { background: #334155; color: #fff; }
+    .btn-admin-unlock { background: #d97706; color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; padding: 5px 10px; font-size: 0.85rem; }
+    .btn-edit { background: #f59e0b; color: #fff; padding: 5px 10px; font-size: 0.85rem; margin-right: 4px; }
 
-    button:hover {
-      opacity: 0.9;
+    .role-banner {
+      padding: 10px 16px; border-radius: 10px; margin-bottom: 16px;
+      font-size: 0.92rem; font-weight: 600; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
+    .role-banner.viewer { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+    .role-banner.admin { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-pdf {
-      background: #b91c1c;
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      padding: 5px 10px;
-      font-size: 0.85rem;
-    }
-
-    .btn-edit {
-      background: #f59e0b;
-      color: #fff;
-      padding: 5px 10px;
-      font-size: 0.85rem;
-      margin-right: 4px;
-    }
-
-    /* Cards */
     .card {
-      background: var(--card);
-      padding: 20px 24px;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
+      background: var(--card); padding: 20px 24px; border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px;
     }
 
     .card-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 0 0 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      font-size: 1.1rem; font-weight: 700; margin: 0 0 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
 
-    /* Project Detail Box */
-    .project-detail-card {
-      border-top: 4px solid var(--primary);
-    }
-
+    .project-detail-card { border-top: 4px solid var(--primary); }
     .project-info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px 20px;
-      background: #f8fafc;
-      padding: 16px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px 20px; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0;
     }
+    .info-item .info-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .info-item .info-val { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-top: 2px; white-space: pre-line; }
+    .info-item.full-width { grid-column: 1 / -1; border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 4px; }
 
-    .info-item .info-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .info-item .info-val {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-top: 2px;
-      white-space: pre-line;
-    }
-
-    .info-item.full-width {
-      grid-column: 1 / -1;
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 10px;
-      margin-top: 4px;
-    }
-
-    /* Summary Cards */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .summary-card {
-      background: var(--card);
-      padding: 18px 20px;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      border-left: 5px solid var(--primary);
+      background: var(--card); padding: 18px 20px; border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 5px solid var(--primary);
     }
-
     .summary-card.expense { border-left-color: #ea580c; }
     .summary-card.remain { border-left-color: var(--accent); }
     .summary-card.total-all { border-left-color: #4f46e5; }
+    .summary-card .label { font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    .summary-card .value { font-size: 1.55rem; font-weight: 700; }
 
-    .summary-card .label {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .summary-card .value {
-      font-size: 1.55rem;
-      font-weight: 700;
-    }
-
-    /* Bar Chart Section */
-    .chart-legend {
-      display: flex;
-      gap: 18px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      align-items: center;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .legend-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    .chart-scroll {
-      overflow-x: auto;
-      padding-bottom: 8px;
-    }
-
+    .chart-legend { display: flex; gap: 18px; font-size: 0.88rem; font-weight: 600; align-items: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+    .chart-scroll { overflow-x: auto; padding-bottom: 8px; }
     .bar-chart-grid {
-      display: grid;
-      grid-template-columns: repeat(10, minmax(95px, 1fr));
-      gap: 12px;
-      align-items: end;
-      min-width: 980px;
-      padding: 18px 12px 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      display: grid; grid-template-columns: repeat(10, minmax(95px, 1fr));
+      gap: 12px; align-items: end; min-width: 980px; padding: 18px 12px 8px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
     }
-
     .chart-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      padding: 8px 6px;
-      border-radius: 8px;
-      transition: background-color 0.15s, transform 0.15s;
+      display: flex; flex-direction: column; align-items: center; cursor: pointer;
+      padding: 8px 6px; border-radius: 8px; transition: background-color 0.15s, transform 0.15s;
     }
-
-    .chart-col:hover {
-      background-color: #eff6ff;
-      transform: translateY(-2px);
-    }
-
-    .chart-col.active-cat {
-      background-color: #dbeafe;
-      outline: 2px solid var(--primary);
-    }
-
+    .chart-col:hover { background-color: #eff6ff; transform: translateY(-2px); }
+    .chart-col.active-cat { background-color: #dbeafe; outline: 2px solid var(--primary); }
     .bars-area {
-      height: 185px;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 5px;
-      border-bottom: 2px solid #cbd5e1;
-      padding-bottom: 4px;
+      height: 185px; width: 100%; display: flex; align-items: flex-end; justify-content: center;
+      gap: 5px; border-bottom: 2px solid #cbd5e1; padding-bottom: 4px;
     }
-
-    .bar-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-      width: 24px;
-    }
-
-    .bar-val-top {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-      white-space: nowrap;
-    }
-
-    .bar {
-      width: 100%;
-      border-radius: 4px 4px 0 0;
-      min-height: 3px;
-      transition: height 0.35s ease;
-    }
-
+    .bar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 24px; }
+    .bar-val-top { font-size: 0.68rem; font-weight: 700; color: var(--text); margin-bottom: 3px; white-space: nowrap; }
+    .bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 3px; transition: height 0.35s ease; }
     .bar.budget { background: #2563eb; }
     .bar.expense { background: #ea580c; }
     .bar.remain { background: #0d9488; }
     .bar.remain.neg { background: #dc2626; }
+    .chart-cat-label { margin-top: 8px; font-size: 0.82rem; font-weight: 700; text-align: center; color: var(--text); }
+    .chart-cat-sub { font-size: 0.72rem; color: var(--muted); text-align: center; max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .chart-cat-label {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-align: center;
-      color: var(--text);
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; align-items: end; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .form-group input, .form-group select { width: 100%; min-width: unset; }
 
-    .chart-cat-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-align: center;
-      max-width: 90px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Form Box */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .form-group input, .form-group select {
-      width: 100%;
-      min-width: unset;
-    }
-
-    /* Table */
-    .table-wrapper {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 1120px;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-      font-size: 0.93rem;
-    }
-
-    th {
-      background-color: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      text-align: center;
-    }
-
-    td.num, th.num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    td.center {
-      text-align: center;
-    }
-
-    tr.carry-forward {
-      background-color: #f1f5f9;
-      font-weight: 600;
-    }
-
-    tr.total-row {
-      background-color: #eff6ff;
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .negative {
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .positive {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 600;
-    }
-
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 1050px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-size: 0.93rem; }
+    th { background-color: var(--primary-light); color: var(--primary); font-weight: 700; text-align: center; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.center { text-align: center; }
+    tr.carry-forward { background-color: #f1f5f9; font-weight: 600; }
+    tr.total-row { background-color: #eff6ff; font-weight: 700; font-size: 1rem; }
+    .negative { color: var(--danger); font-weight: 700; }
+    .positive { color: var(--accent); font-weight: 700; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; background: var(--primary-light); color: var(--primary); font-weight: 600; }
     .lock-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      border-radius: 6px; font-size: 0.8rem; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-weight: 600;
     }
+    .admin-only { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Role Status Banner -->
+    <div id="roleBanner" class="role-banner viewer">
+      <span id="roleStatusText">👁️ โหมดดูข้อมูลอย่างเดียว (บุคคลทั่วไปไม่สามารถเพิ่ม/แก้ไข/ลบข้อมูลได้)</span>
+      <div>
+        <button id="adminLoginBtn" class="btn-admin-lock" onclick="toggleAdminAuth()">🔐 เข้าสู่ระบบแอดมิน</button>
+        <button id="adminLogoutBtn" class="btn-admin-unlock" style="display:none;" onclick="logoutAdmin()">🔓 ออกจากโหมดแอดมิน (ล็อกหน้าจอ)</button>
+      </div>
+    </div>
+
     <!-- Header -->
     <div class="header">
       <div>
-        <h1>ระบบทะเบียนคุมเงินและรายละเอียดงานประจำงบประมาณ</h1>
-        <p>งบประมาณตั้งต้นถูกล็อกตามเอกสาร (แก้ไข/หักงบไม่ได้) • บันทึกหักค่าใช้จ่ายพร้อมวันที่เริ่มต้น-สิ้นสุด และพิมพ์รายงาน PDF ได้</p>
+        <h1>
+          <span>ระบบทะเบียนคุมเงินและรายละเอียดงานประจำงบประมาณ</span>
+          <span class="year-pill" id="headerYearBadge">ปีงบประมาณ พ.ศ. 2570</span>
+        </h1>
+        <p>เลือกปีงบประมาณ พ.ศ. ดูสรุปงบประมาณทั้ง 10 หมวด พิมพ์รายงาน PDF และส่งออกไฟล์ Excel ได้ทันที</p>
       </div>
       <div class="controls">
+        <select id="fiscalYearSelect" onchange="changeFiscalYear()" title="เลือกปีงบประมาณ พ.ศ."></select>
         <select id="categorySelect" onchange="changeCategory()"></select>
-        <button class="btn-outline" onclick="renameCategory()">✏️ แก้ไขชื่อหมวด</button>
+        <button class="btn-outline admin-only" onclick="renameCategory()">✏️ แก้ไขชื่อหมวด</button>
+        <button class="btn-outline admin-only" onclick="setInitialBudgetForNewYear()">💰 ตั้งงบตั้งต้นหมวดนี้</button>
+        <button class="btn-pdf-single" onclick="printSingleCategoryPDF()">🖨️ พิมพ์หมวดนี้ (PDF)</button>
         <button class="btn-pdf" onclick="printAllPDF()">🖨️ พิมพ์ยอดทั้งหมด (PDF)</button>
-        <button class="btn-success" onclick="exportCSV()">📥 Export CSV</button>
-        <button class="btn-outline" onclick="resetToDefault()">🔄 คืนค่าเริ่มต้นตาม PDF</button>
+        <button class="btn-excel" onclick="exportExcel()">📊 Export Excel</button>
+        <button class="btn-purple admin-only" onclick="exportJSON()">📤 สำรองข้อมูล (JSON)</button>
+        <button class="btn-outline admin-only" onclick="document.getElementById('importJsonInput').click()">📂 นำเข้าข้อมูล (JSON)</button>
+        <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        <button class="btn-outline admin-only" onclick="resetToDefault()">🔄 คืนค่าเริ่มต้นตาม PDF</button>
       </div>
     </div>
 
     <!-- Bar Chart Overview (All 10 Categories) -->
     <div class="card">
       <div class="card-title">
-        <span>📊 กราฟแท่งเปรียบเทียบงบประมาณทั้งหมด (คลิกที่แท่งกราฟเพื่อสลับดูหมวดนั้น)</span>
+        <span>📊 กราฟแท่งเปรียบเทียบงบประมาณทั้งหมด (<span id="chartYearLabel">ปีงบประมาณ พ.ศ. 2570</span> • คลิกที่แท่งกราฟเพื่อสลับหมวด)</span>
         <div class="chart-legend">
           <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>งบประมาณตั้งต้น</span>
           <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span>ค่าใช้จ่ายที่ใช้ไป</span>
@@ -473,7 +208,7 @@
     <div class="card project-detail-card">
       <div class="card-title">
         <span>📁 รายละเอียดของงาน / โครงการประจำงบประมาณนี้</span>
-        <button class="btn-outline" id="toggleJobEditBtn" onclick="toggleJobEdit(true)">📝 เพิ่ม / แก้ไขรายละเอียดงาน</button>
+        <button class="btn-outline admin-only" id="toggleJobEditBtn" onclick="toggleJobEdit(true)">📝 เพิ่ม / แก้ไขรายละเอียดงาน</button>
       </div>
 
       <!-- View Mode -->
@@ -500,7 +235,7 @@
         </div>
       </div>
 
-      <!-- Edit Mode -->
+      <!-- Edit Mode (Admin Only) -->
       <form id="jobEditForm" style="display:none;" onsubmit="saveJobDetails(event)">
         <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 12px;">
           <div class="form-group">
@@ -546,13 +281,13 @@
         <div class="value" id="sumRemain">฿0.00</div>
       </div>
       <div class="summary-card total-all">
-        <div class="label">เงินคงเหลือรวมทั้ง 10 หมวด</div>
+        <div class="label">เงินคงเหลือรวมทั้ง 10 หมวด (<span id="sumAllYearLabel">พ.ศ. 2570</span>)</div>
         <div class="value" id="sumAllRemain">฿0.00</div>
       </div>
     </div>
 
-    <!-- Input Form (Expense / Deduction Only) -->
-    <div class="card">
+    <!-- Input Form (Admin Only) -->
+    <div class="card admin-only" id="txInputCard">
       <div class="card-title">
         <span id="formHeaderTitle">➕ เพิ่มรายการหักเงิน / ค่าใช้จ่าย</span>
         <div style="display:flex; gap:8px; align-items:center;">
@@ -602,7 +337,7 @@
     <!-- Ledger Table -->
     <div class="card">
       <div class="card-title">
-        <span>📋 ตารางทะเบียนคุมเงิน</span>
+        <span>📋 ตารางทะเบียนคุมเงิน (<span id="tableYearLabel">ปีงบประมาณ พ.ศ. 2570</span>)</span>
       </div>
       <div class="table-wrapper">
         <table>
@@ -618,7 +353,7 @@
               <th style="width:110px;">วันที่สิ้นสุด</th>
               <th>ชำระโดย</th>
               <th>โน้ต</th>
-              <th style="width:115px;">จัดการ</th>
+              <th class="admin-col" style="width:115px;">จัดการ</th>
             </tr>
           </thead>
           <tbody id="ledgerBody"></tbody>
@@ -629,17 +364,26 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'budget_control_ledger_v3';
+    const STORAGE_KEY_V6 = 'budget_control_ledger_by_year_v6';
+    const ACTIVE_YEAR_KEY = 'budget_control_selected_year_v6';
+    const ADMIN_SESSION_KEY = 'budget_control_is_admin';
+    const ADMIN_PASSWORD = 'admin1234';
+
+    const START_BUDGET_YEAR = 2568;
+    const DEFAULT_YEAR = 2570;
+
+    let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    let selectedYear = Number(localStorage.getItem(ACTIVE_YEAR_KEY)) || DEFAULT_YEAR;
+    let allYearsData = {};
+    let ledgerData = [];
+    let currentCatIndex = 0;
 
     const emptyJobDetails = () => ({
-      jobTitle: '',
-      contractNo: '',
-      location: '',
-      owner: '',
-      jobDesc: ''
+      jobTitle: '', contractNo: '', location: '', owner: '', jobDesc: ''
     });
 
-    const DEFAULT_DATA = [
+    // ข้อมูลชุดเต็มพร้อมชื่อหมวดทั้ง 10 หมวดที่อัปเดตแล้ว สำหรับปี 2570
+    const FULL_DATA_2570 = [
       {
         id: 'cat-1',
         name: 'หมวดที่ 1 (งบ 123,900 - จ้างซ่อมเครื่องมือ)',
@@ -660,23 +404,19 @@
       },
       {
         id: 'cat-3',
-        name: 'หมวดที่ 3 (งบ 10,000)',
+        name: 'หมวดที่ 3 (งบ 10,000) วัสดุคอมพิวเตอร์',
         jobDetails: emptyJobDetails(),
-        items: [
-          { id: '3-1', detail: 'ยกยอด', vendor: '', budget: 10000.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
-        ]
+        items: [{ id: '3-1', detail: 'ยกยอด', vendor: '', budget: 10000.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }]
       },
       {
         id: 'cat-4',
-        name: 'หมวดที่ 4 (งบ 36,800)',
+        name: 'หมวดที่ 4 (งบ 36,800) ค่าน้ำมัน',
         jobDetails: emptyJobDetails(),
-        items: [
-          { id: '4-1', detail: 'ยกยอด', vendor: '', budget: 36800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
-        ]
+        items: [{ id: '4-1', detail: 'ยกยอด', vendor: '', budget: 36800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }]
       },
       {
         id: 'cat-5',
-        name: 'หมวดที่ 5 (งบ 80,900)',
+        name: 'หมวดที่ 5 (งบ 80,900) ค่าอุปกรณ์',
         jobDetails: emptyJobDetails(),
         items: [
           { id: '5-1', detail: 'ยกยอด', vendor: '', budget: 80900.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true },
@@ -685,39 +425,31 @@
       },
       {
         id: 'cat-6',
-        name: 'หมวดที่ 6 (งบ 8,700)',
+        name: 'หมวดที่ 6 (งบ 8,700) ของใช้โรงงาน',
         jobDetails: emptyJobDetails(),
-        items: [
-          { id: '6-1', detail: 'ยกยอด', vendor: '', budget: 8700.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
-        ]
+        items: [{ id: '6-1', detail: 'ยกยอด', vendor: '', budget: 8700.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }]
       },
       {
         id: 'cat-7',
-        name: 'หมวดที่ 7 (งบ 14,800 - ชุดที่ 1)',
+        name: 'หมวดที่ 7 (งบ 14,800) ค่าใบมีด',
         jobDetails: emptyJobDetails(),
-        items: [
-          { id: '7-1', detail: 'ยกยอด', vendor: '', budget: 14800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
-        ]
+        items: [{ id: '7-1', detail: 'ยกยอด', vendor: '', budget: 14800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }]
       },
       {
         id: 'cat-8',
-        name: 'หมวดที่ 8 (งบ 17,100)',
+        name: 'หมวดที่ 8 (งบ 17,100) ค่าไส้กรอง',
         jobDetails: emptyJobDetails(),
-        items: [
-          { id: '8-1', detail: 'ยกยอด', vendor: '', budget: 17100.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
-        ]
+        items: [{ id: '8-1', detail: 'ยกยอด', vendor: '', budget: 17100.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }]
       },
       {
         id: 'cat-9',
-        name: 'หมวดที่ 9 (งบ 14,800 - ชุดที่ 2)',
+        name: 'หมวดที่ 9 (งบ 14,800) ค่าแบต',
         jobDetails: emptyJobDetails(),
-        items: [
-          { id: '9-1', detail: 'ยกยอด', vendor: '', budget: 14800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }
-        ]
+        items: [{ id: '9-1', detail: 'ยกยอด', vendor: '', budget: 14800.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true }]
       },
       {
         id: 'cat-10',
-        name: 'หมวดที่ 10 (งบ 73,500 - ร้านคอกพิค)',
+        name: 'หมวดที่ 10 (งบ 73,500) ค่ายาง',
         jobDetails: emptyJobDetails(),
         items: [
           { id: '10-1', detail: 'ยกยอด', vendor: '', budget: 73500.00, expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true },
@@ -726,89 +458,257 @@
       }
     ];
 
-    let ledgerData = [];
-    let currentCatIndex = 0;
-
-    function loadData() {
-      const savedV3 = localStorage.getItem(STORAGE_KEY);
-      const savedV2 = localStorage.getItem('budget_control_ledger_v2');
-      if (savedV3) {
-        ledgerData = JSON.parse(savedV3);
-      } else if (savedV2) {
-        const oldData = JSON.parse(savedV2);
-        ledgerData = oldData.map(cat => {
-          const newItems = [];
-          cat.items.forEach(item => {
-            if (item.budget > 0 && item.expense > 0) {
-              newItems.push({
-                id: `${item.id}-b`,
-                detail: item.detail,
-                vendor: '',
-                budget: item.budget,
-                expense: 0,
-                startDate: item.startDate || item.date || '',
-                endDate: item.endDate || '',
-                paidBy: '',
-                note: '',
-                isLockedBudget: true
-              });
-              newItems.push({
-                id: `${item.id}-e`,
-                detail: 'รายการค่าใช้จ่ายเดิม',
-                vendor: item.vendor || '',
-                budget: 0,
-                expense: item.expense,
-                startDate: item.startDate || item.date || '',
-                endDate: item.endDate || '',
-                paidBy: item.paidBy || '',
-                note: item.note || ''
-              });
-            } else {
-              newItems.push({
-                ...item,
-                startDate: item.startDate || item.date || '',
-                endDate: item.endDate || '',
-                isLockedBudget: item.budget > 0 || item.detail === 'ยกยอด'
-              });
+    // ปี 2569: ใช้ชื่อหมวดทั้ง 10 หมวดเหมือนกัน มีเฉพาะยอดงบประมาณตั้งต้น ยังไม่มีรายการค่าใช้จ่าย
+    function createBudgetOnly2569() {
+      return FULL_DATA_2570.map((cat, idx) => {
+        const budgetItem = cat.items.find(i => i.isLockedBudget || i.budget > 0);
+        const initialBudget = budgetItem ? Number(budgetItem.budget || 0) : 0;
+        return {
+          id: cat.id,
+          name: cat.name,
+          jobDetails: emptyJobDetails(),
+          items: [
+            {
+              id: `2569-${idx + 1}-1`,
+              detail: 'ยกยอด',
+              vendor: '',
+              budget: initialBudget,
+              expense: 0,
+              startDate: '',
+              endDate: '',
+              paidBy: '',
+              note: '',
+              isLockedBudget: true
             }
-          });
-          return {
-            ...cat,
-            jobDetails: cat.jobDetails || emptyJobDetails(),
-            items: newItems
-          };
-        });
-        saveData();
+          ]
+        };
+      });
+    }
+
+    // ปีอื่นๆ (เช่น 2568, 2571+): มีโครง 10 หมวดตั้งต้นเป็น 0
+    function createBlankYearData() {
+      return FULL_DATA_2570.map((cat, idx) => ({
+        id: cat.id,
+        name: `หมวดที่ ${idx + 1}`,
+        jobDetails: emptyJobDetails(),
+        items: [{
+          id: `${idx + 1}-1`, detail: 'ยกยอด', vendor: '', budget: 0, expense: 0,
+          startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true
+        }]
+      }));
+    }
+
+    function getDefaultForYear(year) {
+      if (year === 2570) return JSON.parse(JSON.stringify(FULL_DATA_2570));
+      if (year === 2569) return createBudgetOnly2569();
+      return createBlankYearData();
+    }
+
+    function ensureValidYearArray(year) {
+      let arr = allYearsData[year];
+      if (!Array.isArray(arr) || arr.length === 0) {
+        arr = getDefaultForYear(year);
+        allYearsData[year] = arr;
+      }
+      return arr;
+    }
+
+    function renderFiscalYearSelect() {
+      const select = document.getElementById('fiscalYearSelect');
+      select.innerHTML = '';
+      const currentSystemBE = new Date().getFullYear() + 543;
+      const maxYear = Math.max(2580, currentSystemBE + 10, selectedYear);
+
+      for (let y = START_BUDGET_YEAR; y <= maxYear; y++) {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = `ปีงบประมาณ พ.ศ. ${y}`;
+        if (y === selectedYear) opt.selected = true;
+        select.appendChild(opt);
+      }
+      updateYearLabels();
+    }
+
+    function updateYearLabels() {
+      const yearText = `ปีงบประมาณ พ.ศ. ${selectedYear}`;
+      document.getElementById('headerYearBadge').textContent = yearText;
+      document.getElementById('chartYearLabel').textContent = yearText;
+      document.getElementById('tableYearLabel').textContent = yearText;
+      document.getElementById('sumAllYearLabel').textContent = `พ.ศ. ${selectedYear}`;
+    }
+
+    function changeFiscalYear() {
+      selectedYear = Number(document.getElementById('fiscalYearSelect').value);
+      localStorage.setItem(ACTIVE_YEAR_KEY, String(selectedYear));
+      ledgerData = ensureValidYearArray(selectedYear);
+      saveData();
+      currentCatIndex = 0;
+      toggleJobEdit(false);
+      cancelEdit();
+      updateYearLabels();
+      renderAll();
+    }
+
+    function toggleAdminAuth() {
+      const pwd = prompt('กรุณากรอกรหัสผ่านแอดมินเพื่อเปิดสิทธิ์แก้ไขข้อมูล:');
+      if (pwd === null) return;
+      if (pwd === ADMIN_PASSWORD) {
+        isAdmin = true;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        applyRoleUI();
+        renderAll();
       } else {
-        ledgerData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-        saveData();
+        alert('รหัสผ่านไม่ถูกต้อง! ระบบยังคงอยู่ในโหมดดูอย่างเดียว');
       }
     }
 
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      toggleJobEdit(false);
+      cancelEdit();
+      applyRoleUI();
+      renderAll();
+    }
+
+    function applyRoleUI() {
+      const banner = document.getElementById('roleBanner');
+      const statusText = document.getElementById('roleStatusText');
+      const loginBtn = document.getElementById('adminLoginBtn');
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+
+      if (isAdmin) {
+        banner.className = 'role-banner admin';
+        statusText.textContent = '👑 โหมดแอดมิน (ปลดล็อกสิทธิ์เพิ่ม/แก้ไข/ลบข้อมูลแล้ว)';
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+      } else {
+        banner.className = 'role-banner viewer';
+        statusText.textContent = '👁️ โหมดดูข้อมูลอย่างเดียว (บุคคลทั่วไปไม่สามารถเพิ่ม/แก้ไข/ลบข้อมูลได้)';
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+      }
+
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = isAdmin ? (el.tagName === 'DIV' ? 'block' : 'inline-block') : 'none';
+      });
+      document.querySelectorAll('.admin-col').forEach(el => {
+        el.style.display = isAdmin ? '' : 'none';
+      });
+    }
+
+    function requireAdmin() {
+      if (!isAdmin) {
+        alert('เฉพาะแอดมินเท่านั้นที่สามารถแก้ไขข้อมูลได้');
+        return false;
+      }
+      return true;
+    }
+
+    function loadData() {
+      try {
+        const savedV6 = localStorage.getItem(STORAGE_KEY_V6);
+        if (savedV6) {
+          const parsed = JSON.parse(savedV6);
+          allYearsData = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } else {
+          allYearsData = {
+            2570: JSON.parse(JSON.stringify(FULL_DATA_2570)),
+            2569: createBudgetOnly2569()
+          };
+        }
+      } catch (e) {
+        allYearsData = {
+          2570: JSON.parse(JSON.stringify(FULL_DATA_2570)),
+          2569: createBudgetOnly2569()
+        };
+      }
+      ledgerData = ensureValidYearArray(selectedYear);
+      saveData();
+    }
+
     function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(ledgerData));
+      allYearsData[selectedYear] = ledgerData;
+      localStorage.setItem(STORAGE_KEY_V6, JSON.stringify(allYearsData));
+    }
+
+    function setInitialBudgetForNewYear() {
+      if (!requireAdmin()) return;
+      const cat = ledgerData[currentCatIndex];
+      const budgetItem = cat.items.find(i => i.isLockedBudget || i.budget > 0);
+      const currentVal = budgetItem ? Number(budgetItem.budget || 0) : 0;
+      const input = prompt(`ระบุยอดงบประมาณตั้งต้นของ "${cat.name}" (ปี พ.ศ. ${selectedYear}):`, currentVal);
+      if (input === null) return;
+      const amount = parseFloat(input);
+      if (isNaN(amount) || amount < 0) {
+        alert('กรุณาระบุตัวเลขจำนวนเงินที่ถูกต้อง');
+        return;
+      }
+      if (budgetItem) {
+        budgetItem.budget = amount;
+      } else {
+        cat.items.unshift({
+          id: `${currentCatIndex + 1}-1`, detail: 'ยกยอด', vendor: '', budget: amount,
+          expense: 0, startDate: '', endDate: '', paidBy: '', note: '', isLockedBudget: true
+        });
+      }
+      saveData();
+      renderAll();
+    }
+
+    function exportJSON() {
+      if (!requireAdmin()) return;
+      const payload = { fiscalYear: selectedYear, categories: ledgerData };
+      const dataStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const link = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      link.href = URL.createObjectURL(blob);
+      link.download = `สำรองข้อมูลทะเบียนคุมเงิน_พ.ศ.${selectedYear}_${today}.json`;
+      link.click();
+    }
+
+    function importJSON(event) {
+      if (!requireAdmin()) return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          const categoriesData = Array.isArray(imported) ? imported : imported.categories;
+          if (!Array.isArray(categoriesData) || categoriesData.length === 0 || !categoriesData[0].items) {
+            alert('รูปแบบไฟล์ข้อมูลไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจากระบบนี้เท่านั้น');
+            return;
+          }
+          if (!confirm(`ต้องการนำเข้าข้อมูลทั้งหมดนี้ลงใน "ปีงบประมาณ พ.ศ. ${selectedYear}" (เขียนทับข้อมูลเดิมของปีนี้) ใช่หรือไม่?`)) return;
+          ledgerData = categoriesData;
+          currentCatIndex = 0;
+          saveData();
+          toggleJobEdit(false);
+          cancelEdit();
+          renderAll();
+          alert(`นำเข้าข้อมูลลงในปีงบประมาณ พ.ศ. ${selectedYear} สำเร็จเรียบร้อย!`);
+        } catch (err) {
+          alert('ไม่สามารถอ่านไฟล์ได้: ' + err.message);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
     }
 
     function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function formatMoney(num) {
-      return Number(num || 0).toLocaleString('th-TH', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+      return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function formatCompactMoney(num) {
       const n = Number(num || 0);
-      if (Math.abs(n) >= 1000) {
-        return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
-      }
+      if (Math.abs(n) >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
       return n.toFixed(0);
     }
 
@@ -829,7 +729,7 @@
         if (idx === currentCatIndex) opt.selected = true;
         select.appendChild(opt);
       });
-      document.getElementById('currentCatBadge').textContent = ledgerData[currentCatIndex].name;
+      document.getElementById('currentCatBadge').textContent = `${ledgerData[currentCatIndex].name} (พ.ศ. ${selectedYear})`;
     }
 
     function selectCategoryByIndex(idx) {
@@ -844,8 +744,9 @@
     }
 
     function renameCategory() {
+      if (!requireAdmin()) return;
       const currentName = ledgerData[currentCatIndex].name;
-      const newName = prompt('ระบุชื่อหมวดงบประมาณใหม่ (เช่น ค่าจ้างซ่อม, วัสดุสำนักงาน, ค่ายาง ฯลฯ):', currentName);
+      const newName = prompt('ระบุชื่อหมวดงบประมาณใหม่:', currentName);
       if (newName && newName.trim() !== '') {
         ledgerData[currentCatIndex].name = newName.trim();
         saveData();
@@ -853,26 +754,17 @@
       }
     }
 
-    // --- Render Bar Chart for All 10 Categories ---
     function renderBarChart() {
       const chartContainer = document.getElementById('allBudgetChart');
       chartContainer.innerHTML = '';
 
       const stats = ledgerData.map((cat, idx) => {
-        let budget = 0;
-        let expense = 0;
-        cat.items.forEach(i => {
-          budget += Number(i.budget || 0);
-          expense += Number(i.expense || 0);
-        });
-        const remain = budget - expense;
-        return { idx, name: cat.name, budget, expense, remain };
+        let budget = 0, expense = 0;
+        cat.items.forEach(i => { budget += Number(i.budget || 0); expense += Number(i.expense || 0); });
+        return { idx, name: cat.name, budget, expense, remain: budget - expense };
       });
 
-      const maxVal = Math.max(
-        1,
-        ...stats.map(s => Math.max(s.budget, s.expense, Math.abs(s.remain)))
-      );
+      const maxVal = Math.max(1, ...stats.map(s => Math.max(s.budget, s.expense, Math.abs(s.remain))));
 
       stats.forEach(s => {
         const bHeight = Math.max(3, Math.round((s.budget / maxVal) * 155));
@@ -881,7 +773,7 @@
 
         const col = document.createElement('div');
         col.className = 'chart-col' + (s.idx === currentCatIndex ? ' active-cat' : '');
-        col.title = `${s.name}\nงบประมาณ: ฿${formatMoney(s.budget)}\nใช้ไป: ฿${formatMoney(s.expense)}\nคงเหลือ: ฿${formatMoney(s.remain)}`;
+        col.title = `${s.name} (พ.ศ. ${selectedYear})\nงบประมาณ: ฿${formatMoney(s.budget)}\nใช้ไป: ฿${formatMoney(s.expense)}\nคงเหลือ: ฿${formatMoney(s.remain)}`;
         col.onclick = () => selectCategoryByIndex(s.idx);
 
         const shortTitle = s.name.split('(')[0].trim();
@@ -889,18 +781,9 @@
 
         col.innerHTML = `
           <div class="bars-area">
-            <div class="bar-wrap">
-              <div class="bar-val-top">${formatCompactMoney(s.budget)}</div>
-              <div class="bar budget" style="height:${bHeight}px;"></div>
-            </div>
-            <div class="bar-wrap">
-              <div class="bar-val-top">${formatCompactMoney(s.expense)}</div>
-              <div class="bar expense" style="height:${eHeight}px;"></div>
-            </div>
-            <div class="bar-wrap">
-              <div class="bar-val-top">${formatCompactMoney(s.remain)}</div>
-              <div class="bar remain ${s.remain < 0 ? 'neg' : ''}" style="height:${rHeight}px;"></div>
-            </div>
+            <div class="bar-wrap"><div class="bar-val-top">${formatCompactMoney(s.budget)}</div><div class="bar budget" style="height:${bHeight}px;"></div></div>
+            <div class="bar-wrap"><div class="bar-val-top">${formatCompactMoney(s.expense)}</div><div class="bar expense" style="height:${eHeight}px;"></div></div>
+            <div class="bar-wrap"><div class="bar-val-top">${formatCompactMoney(s.remain)}</div><div class="bar remain ${s.remain < 0 ? 'neg' : ''}" style="height:${rHeight}px;"></div></div>
           </div>
           <div class="chart-cat-label">${escapeHTML(shortTitle)}</div>
           <div class="chart-cat-sub">${escapeHTML(subTitle)}</div>
@@ -909,12 +792,10 @@
       });
     }
 
-    // --- Job / Project Details Functions ---
     function renderJobDetails() {
       const cat = ledgerData[currentCatIndex];
       if (!cat.jobDetails) cat.jobDetails = emptyJobDetails();
       const jd = cat.jobDetails;
-
       document.getElementById('viewJobTitle').textContent = jd.jobTitle || '-';
       document.getElementById('viewContractNo').textContent = jd.contractNo || '-';
       document.getElementById('viewLocation').textContent = jd.location || '-';
@@ -923,6 +804,7 @@
     }
 
     function toggleJobEdit(isEditing) {
+      if (isEditing && !requireAdmin()) return;
       const viewBox = document.getElementById('jobViewBox');
       const editForm = document.getElementById('jobEditForm');
       const toggleBtn = document.getElementById('toggleJobEditBtn');
@@ -934,19 +816,19 @@
         document.getElementById('inputLocation').value = jd.location || '';
         document.getElementById('inputOwner').value = jd.owner || '';
         document.getElementById('inputJobDesc').value = jd.jobDesc || '';
-
         viewBox.style.display = 'none';
         editForm.style.display = 'block';
         toggleBtn.style.display = 'none';
       } else {
         viewBox.style.display = 'grid';
         editForm.style.display = 'none';
-        toggleBtn.style.display = 'inline-block';
+        toggleBtn.style.display = isAdmin ? 'inline-block' : 'none';
       }
     }
 
     function saveJobDetails(e) {
       e.preventDefault();
+      if (!requireAdmin()) return;
       ledgerData[currentCatIndex].jobDetails = {
         jobTitle: document.getElementById('inputJobTitle').value.trim(),
         contractNo: document.getElementById('inputContractNo').value.trim(),
@@ -959,9 +841,9 @@
       renderJobDetails();
     }
 
-    // --- Transaction Functions (Expense Deduction Only) ---
     function saveTransaction(e) {
       e.preventDefault();
+      if (!requireAdmin()) return;
       const editId = document.getElementById('editId').value;
       const detail = document.getElementById('detail').value.trim();
       const vendor = document.getElementById('vendor').value.trim();
@@ -971,65 +853,29 @@
       const paidBy = document.getElementById('paidBy').value.trim();
       const note = document.getElementById('note').value.trim();
 
-      if (expense <= 0) {
-        alert('กรุณาระบุจำนวนเงินที่หักจ่ายให้มากกว่า 0');
-        return;
-      }
-
-      if (startDate && endDate && endDate < startDate) {
-        alert('วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น');
-        return;
-      }
+      if (expense <= 0) { alert('กรุณาระบุจำนวนเงินที่หักจ่ายให้มากกว่า 0'); return; }
+      if (startDate && endDate && endDate < startDate) { alert('วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น'); return; }
 
       const items = ledgerData[currentCatIndex].items;
-
       if (editId) {
         const idx = items.findIndex(item => item.id === editId);
         if (idx !== -1) {
-          if (items[idx].isLockedBudget || items[idx].budget > 0) {
-            alert('ไม่สามารถแก้ไขรายการงบประมาณตั้งต้นได้');
-            return;
-          }
-          items[idx] = {
-            ...items[idx],
-            detail,
-            vendor,
-            budget: 0,
-            expense,
-            startDate,
-            endDate,
-            paidBy,
-            note
-          };
+          if (items[idx].isLockedBudget || items[idx].budget > 0) { alert('ไม่สามารถแก้ไขรายการงบประมาณตั้งต้นได้'); return; }
+          items[idx] = { ...items[idx], detail, vendor, budget: 0, expense, startDate, endDate, paidBy, note };
         }
       } else {
-        items.push({
-          id: 'tx-' + Date.now(),
-          detail,
-          vendor,
-          budget: 0,
-          expense,
-          startDate,
-          endDate,
-          paidBy,
-          note,
-          isLockedBudget: false
-        });
+        items.push({ id: 'tx-' + Date.now(), detail, vendor, budget: 0, expense, startDate, endDate, paidBy, note, isLockedBudget: false });
       }
-
       saveData();
       cancelEdit();
       renderAll();
     }
 
     function editItem(id) {
+      if (!requireAdmin()) return;
       const item = ledgerData[currentCatIndex].items.find(i => i.id === id);
       if (!item) return;
-
-      if (item.isLockedBudget || item.budget > 0) {
-        alert('รายการงบประมาณตั้งต้นถูกล็อกไว้ ไม่สามารถแก้ไขได้');
-        return;
-      }
+      if (item.isLockedBudget || item.budget > 0) { alert('รายการงบประมาณตั้งต้นถูกล็อกไว้ ไม่สามารถแก้ไขได้'); return; }
 
       document.getElementById('editId').value = item.id;
       document.getElementById('detail').value = item.detail;
@@ -1055,14 +901,10 @@
     }
 
     function deleteItem(id) {
+      if (!requireAdmin()) return;
       const item = ledgerData[currentCatIndex].items.find(i => i.id === id);
       if (!item) return;
-
-      if (item.isLockedBudget || item.budget > 0) {
-        alert('รายการงบประมาณตั้งต้นถูกล็อกไว้ ไม่สามารถลบหรือหักออกได้');
-        return;
-      }
-
+      if (item.isLockedBudget || item.budget > 0) { alert('รายการงบประมาณตั้งต้นถูกล็อกไว้ ไม่สามารถลบหรือหักออกได้'); return; }
       if (!confirm('ต้องการลบรายการหักเงินนี้ใช่หรือไม่?')) return;
       ledgerData[currentCatIndex].items = ledgerData[currentCatIndex].items.filter(i => i.id !== id);
       saveData();
@@ -1070,8 +912,9 @@
     }
 
     function resetToDefault() {
-      if (!confirm('ต้องการล้างข้อมูลที่แก้ไขทั้งหมด และคืนค่ากลับไปตามไฟล์ ทะเบียนคุมเงิน.pdf ใช่หรือไม่?')) return;
-      ledgerData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      if (!requireAdmin()) return;
+      if (!confirm(`ต้องการล้างข้อมูลของ "ปีงบประมาณ พ.ศ. ${selectedYear}" และคืนค่าเริ่มต้นใช่หรือไม่?`)) return;
+      ledgerData = getDefaultForYear(selectedYear);
       saveData();
       toggleJobEdit(false);
       cancelEdit();
@@ -1084,9 +927,7 @@
       const tfoot = document.getElementById('ledgerFoot');
       tbody.innerHTML = '';
 
-      let runningBalance = 0;
-      let totalBudget = 0;
-      let totalExpense = 0;
+      let runningBalance = 0, totalBudget = 0, totalExpense = 0;
 
       cat.items.forEach((item, index) => {
         totalBudget += Number(item.budget || 0);
@@ -1098,11 +939,9 @@
         if (isLocked) tr.classList.add('carry-forward');
 
         const balClass = runningBalance < 0 ? 'negative' : 'positive';
-
         const actionCell = isLocked
           ? `<span class="lock-badge">🔒 ล็อกงบ</span>`
-          : `<button class="btn-edit" onclick="editItem('${item.id}')">แก้</button>
-             <button class="btn-danger" onclick="deleteItem('${item.id}')">ลบ</button>`;
+          : `<button class="btn-edit" onclick="editItem('${item.id}')">แก้</button><button class="btn-danger" onclick="deleteItem('${item.id}')">ลบ</button>`;
 
         tr.innerHTML = `
           <td class="center">${index + 1}</td>
@@ -1115,7 +954,7 @@
           <td class="center">${formatDateTH(item.endDate)}</td>
           <td>${escapeHTML(item.paidBy || '-')}</td>
           <td>${escapeHTML(item.note || '-')}</td>
-          <td class="center">${actionCell}</td>
+          <td class="center admin-col" style="display:${isAdmin ? '' : 'none'};">${actionCell}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1127,380 +966,240 @@
           <td class="num">฿${formatMoney(totalBudget)}</td>
           <td class="num">฿${formatMoney(totalExpense)}</td>
           <td class="num ${finalBalClass}">฿${formatMoney(runningBalance)}</td>
-          <td colspan="5"></td>
+          <td colspan="${isAdmin ? 5 : 4}"></td>
         </tr>
       `;
 
-      // Update Summary Cards
       document.getElementById('sumBudget').textContent = '฿' + formatMoney(totalBudget);
       document.getElementById('sumExpense').textContent = '฿' + formatMoney(totalExpense);
       const remainEl = document.getElementById('sumRemain');
       remainEl.textContent = '฿' + formatMoney(runningBalance);
       remainEl.className = 'value ' + (runningBalance < 0 ? 'negative' : '');
 
-      // Calculate total remaining across all 10 categories
       let allRemain = 0;
-      ledgerData.forEach(c => {
-        c.items.forEach(i => {
-          allRemain += Number(i.budget || 0) - Number(i.expense || 0);
-        });
-      });
+      ledgerData.forEach(c => c.items.forEach(i => { allRemain += Number(i.budget || 0) - Number(i.expense || 0); }));
       document.getElementById('sumAllRemain').textContent = '฿' + formatMoney(allRemain);
     }
 
-    // --- Print All Categories to PDF ---
-    function printAllPDF() {
-      const printWin = window.open('', '_blank', 'width=1150,height=850');
-      if (!printWin) {
-        alert('เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป กรุณาอนุญาตป๊อปอัปเพื่อพิมพ์ PDF');
-        return;
-      }
+    function buildCategoryReportBlock(cat, idx) {
+      const jd = cat.jobDetails || emptyJobDetails();
+      let bal = 0, cBudget = 0, cExpense = 0;
 
-      const now = new Date();
-      const printDateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear() + 543} เวลา ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
-
-      let grandBudget = 0;
-      let grandExpense = 0;
-      let grandRemain = 0;
-
-      // 1. สร้างแถวตารางสรุปภาพรวมทั้ง 10 หมวด
-      const summaryRowsHTML = ledgerData.map((cat, idx) => {
-        let catBudget = 0;
-        let catExpense = 0;
-        cat.items.forEach(i => {
-          catBudget += Number(i.budget || 0);
-          catExpense += Number(i.expense || 0);
-        });
-        const catRemain = catBudget - catExpense;
-        grandBudget += catBudget;
-        grandExpense += catExpense;
-        grandRemain += catRemain;
-
-        const jd = cat.jobDetails || emptyJobDetails();
+      const rowsHTML = cat.items.map((item, iIdx) => {
+        const b = Number(item.budget || 0), e = Number(item.expense || 0);
+        cBudget += b; cExpense += e; bal = bal + b - e;
         return `
-          <tr>
-            <td class="center">${idx + 1}</td>
-            <td><strong>${escapeHTML(cat.name)}</strong></td>
-            <td>${escapeHTML(jd.jobTitle || '-')}</td>
-            <td>${escapeHTML(jd.owner || '-')}</td>
-            <td class="num">${formatMoney(catBudget)}</td>
-            <td class="num">${formatMoney(catExpense)}</td>
-            <td class="num ${catRemain < 0 ? 'neg' : ''}">${formatMoney(catRemain)}</td>
+          <tr class="${item.isLockedBudget || b > 0 ? 'bg-gray' : ''}">
+            <td class="center">${iIdx + 1}</td>
+            <td>${escapeHTML(item.detail)}</td>
+            <td>${escapeHTML(item.vendor || '-')}</td>
+            <td class="num">${b > 0 ? formatMoney(b) : '-'}</td>
+            <td class="num">${e > 0 ? formatMoney(e) : '-'}</td>
+            <td class="num ${bal < 0 ? 'neg' : ''}">${formatMoney(bal)}</td>
+            <td class="center">${formatDateTH(item.startDate)}</td>
+            <td class="center">${formatDateTH(item.endDate)}</td>
+            <td>${escapeHTML(item.paidBy || '-')}</td>
+            <td>${escapeHTML(item.note || '-')}</td>
           </tr>
         `;
       }).join('');
 
-      // 2. สร้างรายละเอียดตารางรายหมวดครบทั้ง 10 หมวด
-      const categorySectionsHTML = ledgerData.map((cat, idx) => {
-        const jd = cat.jobDetails || emptyJobDetails();
-        let bal = 0;
-        let cBudget = 0;
-        let cExpense = 0;
-
-        const rowsHTML = cat.items.map((item, iIdx) => {
-          const b = Number(item.budget || 0);
-          const e = Number(item.expense || 0);
-          cBudget += b;
-          cExpense += e;
-          bal = bal + b - e;
-
-          return `
-            <tr class="${item.isLockedBudget || b > 0 ? 'bg-gray' : ''}">
-              <td class="center">${iIdx + 1}</td>
-              <td>${escapeHTML(item.detail)}</td>
-              <td>${escapeHTML(item.vendor || '-')}</td>
-              <td class="num">${b > 0 ? formatMoney(b) : '-'}</td>
-              <td class="num">${e > 0 ? formatMoney(e) : '-'}</td>
-              <td class="num ${bal < 0 ? 'neg' : ''}">${formatMoney(bal)}</td>
-              <td class="center">${formatDateTH(item.startDate)}</td>
-              <td class="center">${formatDateTH(item.endDate)}</td>
-              <td>${escapeHTML(item.paidBy || '-')}</td>
-              <td>${escapeHTML(item.note || '-')}</td>
-            </tr>
-          `;
-        }).join('');
-
-        return `
-          <div class="cat-section">
-            <div class="cat-header">${idx + 1}. ${escapeHTML(cat.name)}</div>
-            <table class="meta-table">
-              <tr>
-                <td style="width:50%;"><strong>ชื่องาน/โครงการ:</strong> ${escapeHTML(jd.jobTitle || '-')}</td>
-                <td style="width:50%;"><strong>เลขที่สัญญา/บันทึก:</strong> ${escapeHTML(jd.contractNo || '-')}</td>
-              </tr>
-              <tr>
-                <td><strong>พื้นที่ควบคุม/หน่วยงาน/ทะเบียนรถ:</strong> ${escapeHTML(jd.location || '-')}</td>
-                <td><strong>ผู้รับผิดชอบงาน:</strong> ${escapeHTML(jd.owner || '-')}</td>
-              </tr>
-              <tr>
-                <td colspan="2"><strong>รายละเอียดขอบเขตงาน/หมายเหตุ:</strong> ${escapeHTML(jd.jobDesc || '-')}</td>
-              </tr>
-            </table>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th style="width:36px;">ลำดับ</th>
-                  <th>รายละเอียดค่าใช้จ่าย</th>
-                  <th>ร้านค้ากิจการ</th>
-                  <th class="num" style="width:92px;">งบประมาณ</th>
-                  <th class="num" style="width:92px;">ค่าใช้จ่าย</th>
-                  <th class="num" style="width:95px;">เงินเหลือ</th>
-                  <th style="width:78px;">วันที่เริ่มต้น</th>
-                  <th style="width:78px;">วันที่สิ้นสุด</th>
-                  <th style="width:85px;">ชำระโดย</th>
-                  <th>โน้ต</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHTML}</tbody>
-              <tfoot>
-                <tr class="sum-row">
-                  <td colspan="3" style="text-align:right;">รวมยอดสุทธิ (${escapeHTML(cat.name)})</td>
-                  <td class="num">${formatMoney(cBudget)}</td>
-                  <td class="num">${formatMoney(cExpense)}</td>
-                  <td class="num ${bal < 0 ? 'neg' : ''}">${formatMoney(bal)}</td>
-                  <td colspan="4"></td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        `;
-      }).join('');
-
-      const htmlContent = `
-        <!DOCTYPE html>
-        <html lang="th">
-        <head>
-          <meta charset="UTF-8">
-          <title>รายงานสรุปยอดทะเบียนคุมเงินทั้งหมด (10 หมวด)</title>
-          <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-          <style>
-            @page {
-              size: A4 landscape;
-              margin: 10mm;
-            }
-            * {
-              box-sizing: border-box;
-              font-family: 'Sarabun', sans-serif;
-            }
-            body {
-              margin: 0;
-              padding: 12px;
-              color: #0f172a;
-              font-size: 12px;
-            }
-            .no-print-bar {
-              background: #eff6ff;
-              border: 1px solid #bfdbfe;
-              padding: 10px 14px;
-              border-radius: 8px;
-              margin-bottom: 14px;
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            }
-            .no-print-bar button {
-              background: #1e40af;
-              color: #fff;
-              border: none;
-              padding: 7px 14px;
-              border-radius: 6px;
-              font-weight: 700;
-              cursor: pointer;
-              font-size: 13px;
-            }
-            @media print {
-              .no-print-bar { display: none !important; }
-              body { padding: 0; }
-            }
-            .report-title {
-              text-align: center;
-              margin-bottom: 12px;
-            }
-            .report-title h1 {
-              margin: 0;
-              font-size: 18px;
-              color: #1e3a8a;
-            }
-            .report-title p {
-              margin: 3px 0 0;
-              font-size: 12px;
-              color: #475569;
-            }
-            .kpi-row {
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              gap: 10px;
-              margin-bottom: 14px;
-            }
-            .kpi-box {
-              border: 1px solid #94a3b8;
-              border-radius: 6px;
-              padding: 8px 12px;
-              background: #f8fafc;
-            }
-            .kpi-box .k-label { font-size: 11px; color: #475569; font-weight: 600; }
-            .kpi-box .k-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
-            table {
-              width: 100%;
-              border-collapse: collapse;
-              margin-bottom: 12px;
-            }
-            th, td {
-              border: 1px solid #64748b;
-              padding: 5px 7px;
-              font-size: 11.5px;
-            }
-            th {
-              background-color: #e2e8f0;
-              font-weight: 700;
-              text-align: center;
-            }
-            td.num, th.num {
-              text-align: right;
-              font-variant-numeric: tabular-nums;
-            }
-            td.center { text-align: center; }
-            .bg-gray { background-color: #f1f5f9; font-weight: 600; }
-            .sum-row { background-color: #dbeafe; font-weight: 700; }
-            .neg { color: #dc2626; font-weight: 700; }
-            .section-heading {
-              font-size: 14px;
-              font-weight: 700;
-              color: #1e3a8a;
-              margin: 14px 0 6px;
-              border-bottom: 2px solid #1e3a8a;
-              padding-bottom: 3px;
-            }
-            .cat-section {
-              margin-top: 14px;
-              page-break-inside: avoid;
-            }
-            .cat-header {
-              background: #1e3a8a;
-              color: #fff;
-              padding: 5px 10px;
-              font-weight: 700;
-              font-size: 12.5px;
-              border-radius: 4px 4px 0 0;
-            }
-            .meta-table {
-              margin-bottom: 0;
-            }
-            .meta-table td {
-              background: #f8fafc;
-              border-top: none;
-              font-size: 11px;
-            }
-            .data-table th {
-              border-top: none;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="no-print-bar">
-            <span>💡 เลือกปลายทางเป็น <strong>"บันทึกเป็น PDF (Save as PDF)"</strong> และตั้งค่าแนวนอน (Landscape) เพื่อความสวยงาม</span>
-            <button onclick="window.print()">🖨️ สั่งพิมพ์ / บันทึกเป็น PDF</button>
-          </div>
-
-          <div class="report-title">
-            <h1>รายงานสรุปยอดทะเบียนคุมเงินและรายละเอียดงานประจำงบประมาณ (ครบทั้ง 10 หมวด)</h1>
-            <p>พิมพ์เมื่อวันที่ ${escapeHTML(printDateStr)}</p>
-          </div>
-
-          <div class="kpi-row">
-            <div class="kpi-box">
-              <div class="k-label">งบประมาณตั้งต้นรวมทั้งหมด (10 หมวด)</div>
-              <div class="k-val" style="color:#1e40af;">฿${formatMoney(grandBudget)}</div>
-            </div>
-            <div class="kpi-box">
-              <div class="k-label">ค่าใช้จ่ายที่ใช้ไปรวมทั้งหมด (10 หมวด)</div>
-              <div class="k-val" style="color:#c2410c;">฿${formatMoney(grandExpense)}</div>
-            </div>
-            <div class="kpi-box">
-              <div class="k-label">เงินงบประมาณคงเหลือสุทธิรวม (10 หมวด)</div>
-              <div class="k-val ${grandRemain < 0 ? 'neg' : ''}" style="color:${grandRemain < 0 ? '#dc2626' : '#0f766e'};">฿${formatMoney(grandRemain)}</div>
-            </div>
-          </div>
-
-          <div class="section-heading">ส่วนที่ 1: ตารางสรุปยอดงบประมาณภาพรวมทั้ง 10 หมวด</div>
-          <table>
+      return `
+        <div class="cat-section">
+          <div class="cat-header">${idx + 1}. ${escapeHTML(cat.name)} (ปีงบประมาณ พ.ศ. ${selectedYear})</div>
+          <table class="meta-table">
+            <tr><td style="width:50%;"><strong>ชื่องาน/โครงการ:</strong> ${escapeHTML(jd.jobTitle || '-')}</td><td style="width:50%;"><strong>เลขที่สัญญา/บันทึก:</strong> ${escapeHTML(jd.contractNo || '-')}</td></tr>
+            <tr><td><strong>พื้นที่ควบคุม/หน่วยงาน/ทะเบียนรถ:</strong> ${escapeHTML(jd.location || '-')}</td><td><strong>ผู้รับผิดชอบงาน:</strong> ${escapeHTML(jd.owner || '-')}</td></tr>
+            <tr><td colspan="2"><strong>รายละเอียดขอบเขตงาน/หมายเหตุ:</strong> ${escapeHTML(jd.jobDesc || '-')}</td></tr>
+          </table>
+          <table class="data-table">
             <thead>
               <tr>
-                <th style="width:45px;">หมวด</th>
-                <th>ชื่อหมวดงบประมาณ</th>
-                <th>ชื่องาน / โครงการ</th>
-                <th style="width:120px;">ผู้รับผิดชอบ</th>
-                <th class="num" style="width:115px;">งบประมาณ (บาท)</th>
-                <th class="num" style="width:115px;">ใช้ไป (บาท)</th>
-                <th class="num" style="width:115px;">คงเหลือ (บาท)</th>
+                <th style="width:36px;">ลำดับ</th><th>รายละเอียดค่าใช้จ่าย</th><th>ร้านค้ากิจการ</th>
+                <th class="num" style="width:92px;">งบประมาณ</th><th class="num" style="width:92px;">ค่าใช้จ่าย</th>
+                <th class="num" style="width:95px;">เงินเหลือ</th><th style="width:78px;">วันที่เริ่มต้น</th>
+                <th style="width:78px;">วันที่สิ้นสุด</th><th style="width:85px;">ชำระโดย</th><th>โน้ต</th>
               </tr>
             </thead>
-            <tbody>${summaryRowsHTML}</tbody>
+            <tbody>${rowsHTML}</tbody>
             <tfoot>
               <tr class="sum-row">
-                <td colspan="4" style="text-align:right;">รวมยอดสุทธิทั้งหมด 10 หมวด</td>
-                <td class="num">${formatMoney(grandBudget)}</td>
-                <td class="num">${formatMoney(grandExpense)}</td>
-                <td class="num ${grandRemain < 0 ? 'neg' : ''}">${formatMoney(grandRemain)}</td>
+                <td colspan="3" style="text-align:right;">รวมยอดสุทธิ (${escapeHTML(cat.name)})</td>
+                <td class="num">${formatMoney(cBudget)}</td><td class="num">${formatMoney(cExpense)}</td>
+                <td class="num ${bal < 0 ? 'neg' : ''}">${formatMoney(bal)}</td><td colspan="4"></td>
               </tr>
             </tfoot>
           </table>
-
-          <div class="section-heading" style="page-break-before: always;">ส่วนที่ 2: รายละเอียดรายการเบิกจ่ายแยกตามหมวดงบประมาณ</div>
-          ${categorySectionsHTML}
-
-          <script>
-            window.onload = function() {
-              setTimeout(function() { window.print(); }, 400);
-            };
-          <\/script>
-        </body>
-        </html>
+        </div>
       `;
-
-      printWin.document.open();
-      printWin.document.write(htmlContent);
-      printWin.document.close();
     }
 
-    function exportCSV() {
+    function printSingleCategoryPDF() {
+      const printWin = window.open('', '_blank', 'width=1150,height=850');
+      if (!printWin) { alert('เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป กรุณาอนุญาตป๊อปอัปเพื่อพิมพ์ PDF'); return; }
       const cat = ledgerData[currentCatIndex];
-      const jd = cat.jobDetails || emptyJobDetails();
-      const esc = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      const now = new Date();
+      const printDateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear() + 543} เวลา ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
+      let cBudget = 0, cExpense = 0;
+      cat.items.forEach(i => { cBudget += Number(i.budget || 0); cExpense += Number(i.expense || 0); });
+      const cRemain = cBudget - cExpense;
 
-      let csv = '\uFEFF';
-      csv += `หมวดงบประมาณ,${esc(cat.name)}\n`;
-      csv += `ชื่องาน/โครงการ,${esc(jd.jobTitle)},เลขที่สัญญา/บันทึก,${esc(jd.contractNo)}\n`;
-      csv += `พื้นที่ควบคุม/หน่วยงาน,${esc(jd.location)},ผู้รับผิดชอบ,${esc(jd.owner)}\n`;
-      csv += `รายละเอียดขอบเขตงาน,${esc(jd.jobDesc)}\n\n`;
-      csv += 'ลำดับ,รายละเอียดค่าใช้จ่าย,ร้านค้ากิจการ,งบประมาณ,ค่าใช้จ่าย,เงินเหลือ,วันที่เริ่มต้น,วันที่สิ้นสุด,ชำระโดย,โน้ต\n';
+      const htmlContent = `<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>รายงานทะเบียนคุมเงิน พ.ศ. ${selectedYear} - ${escapeHTML(cat.name)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          @page { size: A4 landscape; margin: 10mm; }
+          * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+          body { margin: 0; padding: 12px; color: #0f172a; font-size: 12px; }
+          .no-print-bar { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+          .no-print-bar button { background: #1e40af; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
+          @media print { .no-print-bar { display: none !important; } body { padding: 0; } }
+          .report-title { text-align: center; margin-bottom: 12px; }
+          .report-title h1 { margin: 0; font-size: 18px; color: #1e3a8a; }
+          .report-title p { margin: 3px 0 0; font-size: 12px; color: #475569; }
+          .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+          .kpi-box { border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; background: #f8fafc; }
+          .kpi-box .k-label { font-size: 11px; color: #475569; font-weight: 600; }
+          .kpi-box .k-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+          th, td { border: 1px solid #64748b; padding: 6px 8px; font-size: 11.5px; }
+          th { background-color: #e2e8f0; font-weight: 700; text-align: center; }
+          td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+          td.center { text-align: center; }
+          .bg-gray { background-color: #f1f5f9; font-weight: 600; }
+          .sum-row { background-color: #dbeafe; font-weight: 700; }
+          .neg { color: #dc2626; font-weight: 700; }
+          .cat-header { background: #1e3a8a; color: #fff; padding: 6px 10px; font-weight: 700; font-size: 13px; border-radius: 4px 4px 0 0; }
+          .meta-table { margin-bottom: 0; }
+          .meta-table td { background: #f8fafc; border-top: none; font-size: 11.5px; }
+          .data-table th { border-top: none; }
+        </style></head><body>
+        <div class="no-print-bar"><span>💡 เลือกปลายทางเป็น <strong>"บันทึกเป็น PDF (Save as PDF)"</strong> และตั้งค่าแนวนอน (Landscape)</span><button onclick="window.print()">🖨️ สั่งพิมพ์ / บันทึกเป็น PDF</button></div>
+        <div class="report-title"><h1>รายงานทะเบียนคุมเงินและรายละเอียดงานประจำปีงบประมาณ พ.ศ. ${selectedYear}</h1><p>${escapeHTML(cat.name)} • พิมพ์เมื่อวันที่ ${escapeHTML(printDateStr)}</p></div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="k-label">งบประมาณตั้งต้น (หมวดนี้)</div><div class="k-val" style="color:#1e40af;">฿${formatMoney(cBudget)}</div></div>
+          <div class="kpi-box"><div class="k-label">ค่าใช้จ่ายที่ใช้ไป (หมวดนี้)</div><div class="k-val" style="color:#c2410c;">฿${formatMoney(cExpense)}</div></div>
+          <div class="kpi-box"><div class="k-label">เงินงบประมาณคงเหลือ (หมวดนี้)</div><div class="k-val ${cRemain < 0 ? 'neg' : ''}" style="color:${cRemain < 0 ? '#dc2626' : '#0f766e'};">฿${formatMoney(cRemain)}</div></div>
+        </div>
+        ${buildCategoryReportBlock(cat, currentCatIndex)}
+        <script>window.onload = function() { setTimeout(function() { window.print(); }, 400); };<\/script>
+      </body></html>`;
+      printWin.document.open(); printWin.document.write(htmlContent); printWin.document.close();
+    }
 
-      let balance = 0;
-      cat.items.forEach((item, idx) => {
-        balance = balance + Number(item.budget || 0) - Number(item.expense || 0);
-        const row = [
-          idx + 1,
-          esc(item.detail),
-          esc(item.vendor),
-          item.budget || 0,
-          item.expense || 0,
-          balance,
-          esc(formatDateTH(item.startDate)),
-          esc(formatDateTH(item.endDate)),
-          esc(item.paidBy),
-          esc(item.note)
-        ];
-        csv += row.join(',') + '\n';
-      });
+    function printAllPDF() {
+      const printWin = window.open('', '_blank', 'width=1150,height=850');
+      if (!printWin) { alert('เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป กรุณาอนุญาตป๊อปอัปเพื่อพิมพ์ PDF'); return; }
+      const now = new Date();
+      const printDateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear() + 543} เวลา ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
+      let grandBudget = 0, grandExpense = 0, grandRemain = 0;
 
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const summaryRowsHTML = ledgerData.map((cat, idx) => {
+        let catBudget = 0, catExpense = 0;
+        cat.items.forEach(i => { catBudget += Number(i.budget || 0); catExpense += Number(i.expense || 0); });
+        const catRemain = catBudget - catExpense;
+        grandBudget += catBudget; grandExpense += catExpense; grandRemain += catRemain;
+        const jd = cat.jobDetails || emptyJobDetails();
+        return `<tr><td class="center">${idx + 1}</td><td><strong>${escapeHTML(cat.name)}</strong></td><td>${escapeHTML(jd.jobTitle || '-')}</td><td>${escapeHTML(jd.owner || '-')}</td><td class="num">${formatMoney(catBudget)}</td><td class="num">${formatMoney(catExpense)}</td><td class="num ${catRemain < 0 ? 'neg' : ''}">${formatMoney(catRemain)}</td></tr>`;
+      }).join('');
+
+      const categorySectionsHTML = ledgerData.map((cat, idx) => buildCategoryReportBlock(cat, idx)).join('');
+      const htmlContent = `<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>รายงานสรุปยอดทะเบียนคุมเงินทั้งหมด ปีงบประมาณ พ.ศ. ${selectedYear}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          @page { size: A4 landscape; margin: 10mm; }
+          * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+          body { margin: 0; padding: 12px; color: #0f172a; font-size: 12px; }
+          .no-print-bar { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+          .no-print-bar button { background: #1e40af; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
+          @media print { .no-print-bar { display: none !important; } body { padding: 0; } }
+          .report-title { text-align: center; margin-bottom: 12px; }
+          .report-title h1 { margin: 0; font-size: 18px; color: #1e3a8a; }
+          .report-title p { margin: 3px 0 0; font-size: 12px; color: #475569; }
+          .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+          .kpi-box { border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; background: #f8fafc; }
+          .kpi-box .k-label { font-size: 11px; color: #475569; font-weight: 600; }
+          .kpi-box .k-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+          th, td { border: 1px solid #64748b; padding: 5px 7px; font-size: 11.5px; }
+          th { background-color: #e2e8f0; font-weight: 700; text-align: center; }
+          td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+          td.center { text-align: center; }
+          .bg-gray { background-color: #f1f5f9; font-weight: 600; }
+          .sum-row { background-color: #dbeafe; font-weight: 700; }
+          .neg { color: #dc2626; font-weight: 700; }
+          .section-heading { font-size: 14px; font-weight: 700; color: #1e3a8a; margin: 14px 0 6px; border-bottom: 2px solid #1e3a8a; padding-bottom: 3px; }
+          .cat-section { margin-top: 14px; page-break-inside: avoid; }
+          .cat-header { background: #1e3a8a; color: #fff; padding: 5px 10px; font-weight: 700; font-size: 12.5px; border-radius: 4px 4px 0 0; }
+          .meta-table { margin-bottom: 0; }
+          .meta-table td { background: #f8fafc; border-top: none; font-size: 11px; }
+          .data-table th { border-top: none; }
+        </style></head><body>
+        <div class="no-print-bar"><span>💡 เลือกปลายทางเป็น <strong>"บันทึกเป็น PDF (Save as PDF)"</strong> และตั้งค่าแนวนอน (Landscape) เพื่อความสวยงาม</span><button onclick="window.print()">🖨️ สั่งพิมพ์ / บันทึกเป็น PDF</button></div>
+        <div class="report-title"><h1>รายงานสรุปยอดทะเบียนคุมเงินและรายละเอียดงานประจำปีงบประมาณ พ.ศ. ${selectedYear} (ครบทั้ง 10 หมวด)</h1><p>พิมพ์เมื่อวันที่ ${escapeHTML(printDateStr)}</p></div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="k-label">งบประมาณตั้งต้นรวมทั้งหมด (10 หมวด)</div><div class="k-val" style="color:#1e40af;">฿${formatMoney(grandBudget)}</div></div>
+          <div class="kpi-box"><div class="k-label">ค่าใช้จ่ายที่ใช้ไปรวมทั้งหมด (10 หมวด)</div><div class="k-val" style="color:#c2410c;">฿${formatMoney(grandExpense)}</div></div>
+          <div class="kpi-box"><div class="k-label">เงินงบประมาณคงเหลือสุทธิรวม (10 หมวด)</div><div class="k-val ${grandRemain < 0 ? 'neg' : ''}" style="color:${grandRemain < 0 ? '#dc2626' : '#0f766e'};">฿${formatMoney(grandRemain)}</div></div>
+        </div>
+        <div class="section-heading">ส่วนที่ 1: ตารางสรุปยอดงบประมาณภาพรวมทั้ง 10 หมวด (ปีงบประมาณ พ.ศ. ${selectedYear})</div>
+        <table><thead><tr><th style="width:45px;">หมวด</th><th>ชื่อหมวดงบประมาณ</th><th>ชื่องาน / โครงการ</th><th style="width:120px;">ผู้รับผิดชอบ</th><th class="num" style="width:115px;">งบประมาณ (บาท)</th><th class="num" style="width:115px;">ใช้ไป (บาท)</th><th class="num" style="width:115px;">คงเหลือ (บาท)</th></tr></thead>
+        <tbody>${summaryRowsHTML}</tbody>
+        <tfoot><tr class="sum-row"><td colspan="4" style="text-align:right;">รวมยอดสุทธิทั้งหมด 10 หมวด</td><td class="num">${formatMoney(grandBudget)}</td><td class="num">${formatMoney(grandExpense)}</td><td class="num ${grandRemain < 0 ? 'neg' : ''}">${formatMoney(grandRemain)}</td></tr></tfoot></table>
+        <div class="section-heading" style="page-break-before: always;">ส่วนที่ 2: รายละเอียดรายการเบิกจ่ายแยกตามหมวดงบประมาณ (ปีงบประมาณ พ.ศ. ${selectedYear})</div>
+        ${categorySectionsHTML}
+        <script>window.onload = function() { setTimeout(function() { window.print(); }, 400); };<\/script>
+      </body></html>`;
+      printWin.document.open(); printWin.document.write(htmlContent); printWin.document.close();
+    }
+
+    function exportExcel() {
+      let grandBudget = 0, grandExpense = 0, grandRemain = 0;
+      const summaryRows = ledgerData.map((cat, idx) => {
+        let b = 0, e = 0;
+        cat.items.forEach(i => { b += Number(i.budget || 0); e += Number(i.expense || 0); });
+        const r = b - e; grandBudget += b; grandExpense += e; grandRemain += r;
+        const jd = cat.jobDetails || emptyJobDetails();
+        return `<tr><td style="text-align:center;">${idx + 1}</td><td>${escapeHTML(cat.name)}</td><td>${escapeHTML(jd.jobTitle || '-')}</td><td>${escapeHTML(jd.contractNo || '-')}</td><td>${escapeHTML(jd.owner || '-')}</td><td style="text-align:right;">${b.toFixed(2)}</td><td style="text-align:right;">${e.toFixed(2)}</td><td style="text-align:right;">${r.toFixed(2)}</td></tr>`;
+      }).join('');
+
+      const detailSections = ledgerData.map((cat, idx) => {
+        const jd = cat.jobDetails || emptyJobDetails();
+        let bal = 0, cB = 0, cE = 0;
+        const rows = cat.items.map((item, iIdx) => {
+          const b = Number(item.budget || 0), e = Number(item.expense || 0);
+          cB += b; cE += e; bal = bal + b - e;
+          return `<tr><td style="text-align:center;">${iIdx + 1}</td><td>${escapeHTML(item.detail)}</td><td>${escapeHTML(item.vendor || '-')}</td><td style="text-align:right;">${b > 0 ? b.toFixed(2) : ''}</td><td style="text-align:right;">${e > 0 ? e.toFixed(2) : ''}</td><td style="text-align:right;">${bal.toFixed(2)}</td><td style="text-align:center;">${escapeHTML(formatDateTH(item.startDate))}</td><td style="text-align:center;">${escapeHTML(formatDateTH(item.endDate))}</td><td>${escapeHTML(item.paidBy || '-')}</td><td>${escapeHTML(item.note || '-')}</td></tr>`;
+        }).join('');
+
+        return `<br/><table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse; width:100%;">
+          <tr style="background-color:#1e3a8a; color:#ffffff; font-weight:bold;"><td colspan="10">${idx + 1}. ${escapeHTML(cat.name)} (ปีงบประมาณ พ.ศ. ${selectedYear})</td></tr>
+          <tr style="background-color:#f8fafc;"><td colspan="5"><b>ชื่องาน/โครงการ:</b> ${escapeHTML(jd.jobTitle || '-')}</td><td colspan="5"><b>เลขที่สัญญา/บันทึก:</b> ${escapeHTML(jd.contractNo || '-')}</td></tr>
+          <tr style="background-color:#f8fafc;"><td colspan="5"><b>พื้นที่ควบคุม/หน่วยงาน/ทะเบียนรถ:</b> ${escapeHTML(jd.location || '-')}</td><td colspan="5"><b>ผู้รับผิดชอบ:</b> ${escapeHTML(jd.owner || '-')}</td></tr>
+          <tr style="background-color:#f8fafc;"><td colspan="10"><b>รายละเอียดขอบเขตงาน/หมายเหตุ:</b> ${escapeHTML(jd.jobDesc || '-')}</td></tr>
+          <tr style="background-color:#dbeafe; font-weight:bold; text-align:center;"><th>ลำดับ</th><th>รายละเอียดค่าใช้จ่าย</th><th>ร้านค้ากิจการ</th><th>งบประมาณ</th><th>ค่าใช้จ่าย</th><th>เงินเหลือ</th><th>วันที่เริ่มต้น</th><th>วันที่สิ้นสุด</th><th>ชำระโดย</th><th>โน้ต</th></tr>
+          ${rows}
+          <tr style="background-color:#eff6ff; font-weight:bold;"><td colspan="3" style="text-align:right;">รวมยอดสุทธิ (${escapeHTML(cat.name)})</td><td style="text-align:right;">${cB.toFixed(2)}</td><td style="text-align:right;">${cE.toFixed(2)}</td><td style="text-align:right;">${bal.toFixed(2)}</td><td colspan="4"></td></tr>
+        </table>`;
+      }).join('');
+
+      const excelHTML = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>body, table, td, th { font-family: 'Sarabun', Tahoma, sans-serif; font-size: 11pt; }</style></head><body>
+        <h3>สรุปยอดทะเบียนคุมเงินประจำปีงบประมาณ พ.ศ. ${selectedYear} (ทั้ง 10 หมวด)</h3>
+        <table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse; width:100%;">
+          <tr style="background-color:#dbeafe; font-weight:bold; text-align:center;"><th>หมวด</th><th>ชื่อหมวดงบประมาณ</th><th>ชื่องาน/โครงการ</th><th>เลขที่สัญญา</th><th>ผู้รับผิดชอบ</th><th>งบประมาณ (บาท)</th><th>ใช้ไป (บาท)</th><th>คงเหลือ (บาท)</th></tr>
+          ${summaryRows}
+          <tr style="background-color:#eff6ff; font-weight:bold;"><td colspan="5" style="text-align:right;">รวมยอดสุทธิทั้งหมด 10 หมวด</td><td style="text-align:right;">${grandBudget.toFixed(2)}</td><td style="text-align:right;">${grandExpense.toFixed(2)}</td><td style="text-align:right;">${grandRemain.toFixed(2)}</td></tr>
+        </table>${detailSections}</body></html>`;
+
+      const blob = new Blob(['\uFEFF' + excelHTML], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const link = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
       link.href = URL.createObjectURL(blob);
-      link.download = `ทะเบียนคุมเงิน_${cat.name}.csv`;
+      link.download = `ทะเบียนคุมเงิน_พ.ศ.${selectedYear}_${today}.xls`;
       link.click();
     }
 
     function renderAll() {
+      renderFiscalYearSelect();
       renderCategorySelect();
       renderBarChart();
       renderJobDetails();
@@ -1508,6 +1207,7 @@
     }
 
     loadData();
+    applyRoleUI();
     renderAll();
   </script>
 </body>
